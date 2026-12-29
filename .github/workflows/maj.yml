@@ -65,6 +65,8 @@ jobs:
             donnees/historique.json
             donnees/data.json
           key: historique-${{ github.run_id }}
+      # La lecture dure plusieurs minutes : reprend la page la plus récente avant la mise en ligne.
+      - run: git fetch --depth 1 origin main && git checkout FETCH_HEAD -- site && git reset -q
       - run: cp donnees/data.json site/data.json
       - name: Garder le suivi
         run: |
