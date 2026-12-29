@@ -12,6 +12,7 @@ class Etat:
     """Ce qu'on sait avant un match, construit seulement avec les matchs déjà joués."""
     def __init__(s):
         s.j = {}; s.eq = defaultdict(lambda: {'d': None, 'recu': [], 'min': {}}); s.moy = []
+        s.log = defaultdict(list); s.tm = defaultdict(list)   # joueur : [(équipe, no de match, minutes)] ; équipe : [joueurs utilisés]
     def absents(s, eq, dispo):
         """Minutes habituelles des joueurs réguliers de l'équipe qui ne sont pas disponibles."""
         e = s.eq[eq]; ids = set(dispo)
@@ -20,6 +21,24 @@ class Etat:
         """Réguliers absents dont le dernier match remonte à 14 jours ou moins : leurs minutes viennent de se libérer."""
         return sorted([(p, sum(l) / len(l)) for p, l in s.eq[eq]['min'].items() if p not in dispo and len(l) >= 3 and sum(l) / len(l) >= 15
                        and p in s.j and s.j[p]['eq'] == eq and 0 < (J - s.j[p]['der']).days <= 14], key=lambda a: -a[1])
+    def remplacants(s, eq, dispo):
+        """Pour chaque régulier absent (20 minutes et plus), le coéquipier disponible dont les minutes montent le plus dans les matchs joués sans lui.
+        Confirmé seulement avec 3 matchs avec et 3 sans, au moins 4 minutes de plus, et une hausse dans 2 matchs sur 3. Rend {joueur: [(absent, minutes en plus, matchs)]}.
+        Pour affichage : essayé le 2026-12-29 dans la projection (481 cas), l'erreur augmente. Le modèle les prévoit déjà bien (21,4 points prévus, 21,3 réels)."""
+        T, ids, R = s.tm[eq], set(dispo), defaultdict(list)
+        for a, m in s.absents(eq, dispo):
+            if m < 20: continue
+            deb = next((i for i, u in enumerate(T) if a in u), None)
+            if deb is None: continue
+            mieux = None
+            for p in ids:
+                L = [(a in T[i], mi) for t, i, mi in s.log[p] if t == eq and i >= deb]
+                avec, sans = [x for o, x in L if o], [x for o, x in L if not o]
+                if len(avec) < 3 or len(sans) < 3: continue
+                b = sum(avec) / len(avec); d = sum(sans) / len(sans) - b
+                if d >= 4 and sum(x > b for x in sans) >= 2 * len(sans) / 3 and (not mieux or d > mieux[1]): mieux = (p, d, len(sans))
+            if mieux: R[mieux[0]].append((a, mieux[1], mieux[2]))
+        return R
     def lignes(s, m, equipes):
         """equipes : {slug équipe: [(joueur, projection Sorare, points projetés)]} pour les joueurs attendus. Rend {joueur: infos}."""
         R, J = {}, jour(m['d'])
@@ -55,6 +74,8 @@ class Etat:
             if mi > 0: mins[t][p] = mi
         for t in (m['r'], m['v']):
             e = s.eq[t]; e['d'] = J; e['recu'].append(recu[m['v'] if t == m['r'] else m['r']]); s.moy.append(recu[t])
+            for p, mi in mins[t].items(): s.log[p].append((t, len(s.tm[t]), mi))
+            s.tm[t].append(set(mins[t]))
             for p, mi in mins[t].items(): e['min'].setdefault(p, []).append(mi); e['min'][p] = e['min'][p][-10:]
         for p, t, mi, sc, *_ in m['j']:
             for t2, e in s.eq.items():

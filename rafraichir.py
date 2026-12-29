@@ -66,12 +66,15 @@ def projette(M, E, c, res, b, matchs, js):
         l = {m[k + 's']: [(p['id'], p['proj'], (p['s'] or {}).get('pts')) for p in js if p['m'] == m['id'] and p['eq'] == m[k] and (p['proj'] or 0) > 0
                           and not (p['bl'] and (p['bl']['status'] or '').upper() in ('OUT', 'OFS'))] for k in ('v', 'r')}
         inf = E.lignes({'d': m['date'], 'r': m['rs'], 'v': m['vs']}, l)
+        rem = {}
+        for t, x in l.items(): rem.update(E.remplacants(t, [y[0] for y in x]))
         for p in js:
             i = inf.get(p['id'])
             if p['m'] != m['id'] or not i: continue
             v = M.prevoit(c, M.reduit(i['x'])); q = M.ecart_type(res.get(p['id'], []), v, b) * .84
             p['mien'] = {'v': round(v, 2), 'bas': round(max(0, v - q), 1), 'haut': round(v + q, 1), 'sd': round(q / .84, 2), 'min': round(i['min'], 1), 'hab': round(i['hab'], 1),
-                         'ppm': round(i['ppm'], 2), 'opp': round(i['opp'] * 100, 1), 'b2b': i['b2b'], 'dom': i['dom'], 'forme': round(i['forme'], 1), 'moy': round(i['moy'], 1), 'rec': [noms[a[0]] for a in i['rec'] if a[0] in noms][:3], 'rv': round(sum(a[1] for a in i['rec'])), 'abs': [noms[a] for a in i['abs'] if a in noms][:4]}
+                         'ppm': round(i['ppm'], 2), 'opp': round(i['opp'] * 100, 1), 'b2b': i['b2b'], 'dom': i['dom'], 'forme': round(i['forme'], 1), 'moy': round(i['moy'], 1), 'rec': [noms[a[0]] for a in i['rec'] if a[0] in noms][:3], 'rv': round(sum(a[1] for a in i['rec'])), 'abs': [noms[a] for a in i['abs'] if a in noms][:4],
+                         'rem': [[noms[a], round(d), n] for a, d, n in rem.get(p['id'], []) if a in noms]}
     return noms
 
 def ma_projection(matchs, js, dossier, jour, now, matchs2=(), js2=()):
@@ -177,4 +180,4 @@ def main():
     print(f"{jour} : {len(matchs)} matchs, {len(js)} joueurs, {sum(p['proj'] is not None for p in js)} projections Sorare, {sum('mien' in p for p in js)} projections combinées, {sum(p['et'] is not None for p in js)} étoiles")
     print(f"Lendemain {jour2} : {len(matchs2)} matchs, {len(js2)} joueurs, {sum(p['proj'] is not None for p in js2)} projections Sorare, {sum('mien' in p for p in js2)} combinées")
     if 'modele' in d: print('Essai :', d['modele']['essai'], 'soirs suivis :', len(d['modele']['soirs']))
-main()
+if __name__ == '__main__': main()
