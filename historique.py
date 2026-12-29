@@ -42,9 +42,14 @@ def main(out=None):
             t = s['anyPlayerGameStats']
             J.append([s['anyPlayer']['slug'], t['anyTeam']['slug'], t.get('minsPlayed') or 0, s['score'], s['projectedScore'], t.get('points') or 0, t.get('projectedPoints')])
         return g['id'], {'d': a['date'], 'c': c, 'r': a['homeTeam']['slug'], 'v': a['awayTeam']['slug'], 'j': J}
+    def garde():
+        json.dump(H, open(out + '.tmp', 'w'), separators=(',', ':')); os.replace(out + '.tmp', out)
+    # Garde l'avancement : Sorare limite le rythme, et la première lecture de la saison est longue.
     with ThreadPoolExecutor(6) as ex:
-        for i, m in ex.map(match, faire.values()): H['matchs'][i] = m
-    tmp = out + '.tmp'
-    json.dump(H, open(tmp, 'w'), separators=(',', ':')); os.replace(tmp, out)
+        try:
+            for n, (i, m) in enumerate(ex.map(match, faire.values()), 1):
+                H['matchs'][i] = m
+                if n % 50 == 0: garde(); print(n, 'matchs lus sur', len(faire), flush=True)
+        finally: garde()
     print(f"{len(faire)} matchs ajoutés, {len(H['matchs'])} au total, statuts vus : {sorted({g['statusTyped'] for _, g in gs})}, compétitions : {sorted({c for c, _ in gs})}")
 if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else None)
