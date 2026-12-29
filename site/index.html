@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mon équipe Sorare</title>
+<meta name="description" content="Équipe NBA du soir pour Sorare : cinq joueurs sous la limite d'étoiles, options, sleepers et top 20."><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Équipe Sorare"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a1022" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1022);--ink:light-dark(#21122e,#f6effa);--sub:light-dark(#645770,#b9a9c5);--line:light-dark(#e4dce9,#3c2c49);--soft:light-dark(#f5f0f8,#271934);--vio:light-dark(#4a1f74,#d3b0f5);--on:light-dark(#fff,#1a1022);--sol:light-dark(#ee6530,#c44c1d);--cle:light-dark(#4a1f74,#3a1660);--rouge:light-dark(#b3162c,#ff8f9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.gros,.tok b,.nom{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:34px}h2{font-size:28px;margin-bottom:6px}h3{font-size:26px}
+p{margin:0}.sub{color:var(--sub);font-size:14px}
+.w{max-width:1100px;margin:auto;padding:18px 16px}
+section{border-top:1px solid var(--line)}
+button,select,input{font:inherit;color:inherit;min-height:44px}
+button{background:var(--soft);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+button.p{background:var(--vio);color:var(--on)}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+select,input[type=search],input[type=number]{background:var(--bg);border:1px solid var(--sub);border-radius:8px;padding:8px 10px;width:100%;font-size:16px}
+#avis{background:var(--rouge);color:var(--on);padding:10px 16px;text-align:center;font-weight:500}
+.haut{display:grid;gap:16px}
+.court{position:relative;background:var(--sol);height:510px;overflow:hidden}
+.court svg{position:absolute;inset:0;width:100%;height:100%}
+.tok{position:absolute;transform:translate(-50%,-50%);width:min(31%,150px);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;text-align:center;display:grid;gap:1px;line-height:1.2;font-weight:500;font-size:14px}
+.tok b{font-size:19px;overflow-wrap:break-word}.tok .gros{font-size:27px;color:var(--vio)}
+#eqs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:12px}#eqs button{padding:6px;line-height:1.25}#eqs b{font:700 22px "Barlow Condensed",sans-serif}
+#alerte>div{border:2px solid var(--rouge);border-radius:10px;padding:12px 14px;margin-top:12px}#alerte .ok{border-color:var(--line)}#alerte p+p{margin-top:8px}
+.score{display:flex;gap:26px;flex-wrap:wrap;align-items:end}
+.score .gros{font-size:54px}
+.jauge{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:10px 0 4px}.jauge i{display:block;height:100%;background:var(--sol)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+label.c{display:flex;gap:10px;align-items:center;min-height:44px}label.c input{width:22px;height:22px;min-height:0;accent-color:var(--vio)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border:0}.nom{font-size:21px;font-weight:600}
+.r>button.j,.rk>button.j{all:unset;cursor:pointer;min-height:44px;display:block}.j:focus-visible{outline:3px solid var(--vio)!important}
+.rk{grid-template-columns:30px minmax(0,1fr) auto}.rk .n{font:700 22px "Barlow Condensed",sans-serif;color:var(--sub)}
+.pt{font:700 26px "Barlow Condensed",sans-serif;text-align:right;line-height:1.1}.pt small{display:block;font:500 14px Barlow,sans-serif;color:var(--sub)}
+.st{font-weight:600}.st.out,.st.inc{color:var(--rouge)}
+.bar{height:8px;background:var(--soft);border-radius:4px;grid-column:1/-1}.bar i{display:block;height:100%;border-radius:4px;background:var(--sol)}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(520px,calc(100% - 24px));padding:18px;max-height:88vh;overflow:auto}dialog::backdrop{background:#0009}
+.l10{display:flex;align-items:end;gap:4px;height:92px;margin:8px 0}.l10 span{flex:1;background:var(--sol);border-radius:3px 3px 0 0;position:relative}.l10 em{position:absolute;bottom:100%;left:-6px;right:-6px;text-align:center;font:500 13px Barlow,sans-serif}
+.det{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:15px;align-items:center}.det .bar{grid-column:auto}
+a{color:var(--vio)}
+@media(min-width:760px){.haut{grid-template-columns:3fr 2fr;align-items:center;gap:32px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}h1{font-size:42px}.court{border-radius:14px}}
+#nav{display:none}
+details summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}details p+p{margin-top:8px}
+@media(max-width:759px){.haut .court{margin:0 -16px;height:min(510px,max(410px,calc(100dvh - 250px)))}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}h1{font-size:30px}section{border:0}
+body[data-t=equipe] section,body:not([data-t=equipe]) header{display:none}
+body[data-t=pourquoi] section:not([data-s=pourquoi]),body[data-t=sleepers] section:not([data-s=sleepers]),body[data-t=joueurs] section:not([data-s=joueurs]),body[data-t=plus] section:not([data-s=plus]){display:none}
+body:not([data-t=plus]) footer{display:none}body[data-t=plus] section+section{border-top:1px solid var(--line)}
+#nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom,0px)}
+#nav button{background:none;border-radius:0;padding:7px 0 6px;min-height:60px;font-size:13px;line-height:1.2;color:var(--sub);display:grid;justify-items:center;gap:3px;touch-action:manipulation}
+#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav [aria-current]{color:var(--vio);box-shadow:inset 0 3px var(--vio)}
+dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:16px 16px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
+</style></head><body data-t="equipe">
+<div id="avis" hidden></div>
+<header class="w"><h1 id="titre">Équipe de ce soir</h1><p class="sub" id="maj">Chargement des données…</p>
+<div id="alerte" role="status"></div><div id="eqs" role="group" aria-label="Équipes proposées"></div>
+<div class="haut" style="margin-top:14px">
+<div class="court" id="court"><svg viewBox="0 0 400 470" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3"><rect x="140" y="-4" width="120" height="180" fill="var(--cle)"/><circle cx="200" cy="176" r="60"/><path d="M28 -4V90C40 330 360 330 372 90V-4"/><path d="M170 22H230"/><circle cx="200" cy="34" r="10"/><path d="M130 474A70 70 0 0 1 270 474"/></svg><div id="toks"></div></div>
+<div><div class="score"><div><div class="gros" id="total">–</div><p class="sub">points projetés</p></div><div><div class="gros" id="etoiles">–</div><p class="sub">étoiles utilisées</p></div></div>
+<div class="jauge"><i id="jg" style="width:0"></i></div><p id="obj" class="sub"></p>
+<p id="tsor" class="sub"></p><p id="note" class="sub" role="status"></p>
+<div class="act"><button class="p" id="best">Revenir à la meilleure équipe</button><button id="jouer">J'ai joué cette équipe</button><button id="copier">Copier l'équipe</button></div>
+<div id="ch"></div><button id="versreg" style="margin-top:12px">Changer les réglages</button></div></div></header>
+<section data-s="plus" id="regl"><div class="w"><h2>Réglages</h2><div class="cols"><div><label class="sub" for="per" style="display:block;margin-top:4px">Matchs à considérer<select id="per"><option value="1">Ce soir seulement</option><option value="2">Ce soir et demain</option></select></label><p id="h2j" class="sub" style="margin-top:6px" hidden></p>
+<label class="sub" for="but" style="display:block;margin-top:14px">But de l'équipe<select id="but"><option value="moyenne">Meilleur total moyen</option><option value="chance" id="oc">Meilleures chances d'atteindre l'objectif</option></select></label>
+<label class="sub" for="src" style="display:block;margin-top:10px">Projection utilisée<select id="src"><option value="mienne">Projection combinée</option><option value="sorare">La projection de Sorare seule</option></select></label>
+</div><div><label class="c"><input type="checkbox" id="gtd">Inclure les joueurs incertains</label>
+<label class="c"><input type="checkbox" id="avenir">Seulement les matchs pas encore commencés</label>
+<div class="duo"><label class="sub" for="max">Limite d'étoiles<input type="number" id="max" min="5" max="25" step="0.5" inputmode="decimal"></label><label class="sub" for="cible">Objectif de points<input type="number" id="cible" min="0" max="500" step="1" inputmode="numeric"></label></div>
+</div></div></div></section>
+<section data-s="pourquoi"><div class="w"><h2>Pourquoi ces cinq joueurs</h2><p id="pq" style="max-width:70ch"></p><div id="alt" class="cols"></div></section>
+<section data-s="sleepers" id="sleep" hidden><div class="w"><h2>Top 10 sleepers</h2><p style="max-width:70ch">Des joueurs à 2,5 ★ ou moins qui devraient jouer au moins 2 minutes de plus que d'habitude. En tête : ceux dont un coéquipier régulier s'est absenté depuis moins de deux semaines, classés selon leur chance de dépasser leur moyenne d'au moins 10 points.</p><div id="sl" class="cols"></div><p class="sub" style="max-width:70ch;margin-top:12px">Vérifié sur 38 soirs déjà joués : 69 % de ces sleepers ont dépassé leur moyenne, contre 53 % des joueurs de même prix. Ils l'ont dépassée d'au moins 10 points 31 % du temps, contre 20 %. Une surprise reste donc l'exception.</p></div></section>
+<section id="verif" hidden><button id="chercher"></button><p id="vmsg"></p><div id="vres"></div></section>
+<section data-s="joueurs"><div class="w"><h2 id="t20">Top 20 du soir</h2><p class="sub">Touche un joueur pour corriger ses étoiles ou son statut.</p><input type="search" id="rech" placeholder="Chercher un joueur ou une équipe" aria-label="Chercher un joueur ou une équipe" style="margin:10px 0 4px"><div id="top" class="cols"></div></div></section>
+<section data-s="plus"><div class="w"><h2 id="mt">Matchs</h2><p class="sub" id="ms"></p><div id="mat" class="cols"></div></div></section>
+<section data-s="plus" id="suivi" hidden><div class="w"><h2 id="sut"></h2><p id="sup" style="max-width:70ch"></p><div id="sub"></div><h3 style="margin-top:22px">Les chances affichées ont été vérifiées</h3><p style="max-width:70ch;margin-top:6px">Essai sur 33 soirs déjà joués, avec 40 équipes variées par soir et cinq objectifs de 180 à 220 : quand le calcul donnait 29 % de chances en moyenne, l'objectif était atteint 29 % du temps, et 48 % pour 49 % annoncés. Pour un objectif de 210, les deux modes l'auraient atteint aussi souvent, 8 soirs sur 33. Viser les chances ne donne donc pas d'avantage démontré. L'essai ne compte aucun bonus de carte.</p><h3 style="margin-top:22px">Suivi soir par soir</h3><p class="sub">Le suivi porte sur les équipes d'un seul soir.</p><div id="sus" class="cols"></div></div></section>
+<section data-s="joueurs"><div class="w"><h2>Principaux absents</h2><p class="sub">Leur moyenne montre les points Sorare qui manqueront à leur équipe.</p><div id="abs" class="cols"></div></div></section>
+<section data-s="plus"><div class="w"><h2>Mode d'emploi</h2><p style="max-width:70ch">L'équipe proposée respecte la limite d'étoiles et change à chaque mise à jour. Touche un joueur pour le garder, l'écarter ou indiquer le bonus de ta carte. Après avoir fait ta compo dans Sorare, touche « J'ai joué cette équipe » : l'appli te préviendra, à l'ouverture, si un de tes joueurs devient absent.</p><p style="max-width:70ch;margin-top:8px">Les données sont mises à jour vers 10 h, 18 h et 19 h, heure de l'Est.</p><p id="inst" style="max-width:70ch;margin-top:8px"><b>Ajoute d'abord l'appli à ton écran d'accueil</b>, puis fais tes réglages à partir de l'icône. Sur iPhone : dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Sur Android : dans Chrome, touche le menu, puis « Ajouter à l'écran d'accueil ». Sans icône, Safari peut effacer tes réglages après 7 jours sans visite.</p><p id="sauve" role="status" style="max-width:70ch;margin-top:8px"></p></div></section>
+<footer><div class="w sub">Appli indépendante, faite par un amateur, sans lien avec Sorare ni la NBA. Étoiles, blessures, projections Sorare et résultats : données publiques de Sorare. La projection combinée mélange celle de Sorare et un calcul maison : minutes attendues, forme récente et points par minute. Si tu changes un statut ici, les minutes des coéquipiers ne sont pas recalculées. Pointage : point 1, rebond 1,2, passe 1,5, interception ou contre 3, panier à 3 points +1, perte de balle −2, double-double +1, triple-double +1. Bonus de carte (Shiny 5 %, Holo 10 %, selon un site non officiel) : comptés seulement pour les joueurs où tu les indiques.</div></footer>
+<nav id="nav" aria-label="Sections">
+<button data-t="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.6 3.6 3.6 9.200 0 12.800M18.400 5.600c-3.600 3.600-3.600 9.200 0 12.800"/></svg>Équipe</button>
+<button data-t="pourquoi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.700M12 17v.01"/></svg>Pourquoi</button>
+<button data-t="sleepers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Sleepers</button>
+<button data-t="joueurs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6v.01M4 12v.01M4 18v.01"/></svg>Joueurs</button>
+<button data-t="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>Réglages</button></nav>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=(x,d=1)=>Number(x||0).toLocaleString('fr-CA',{minimumFractionDigits:d,maximumFractionDigits:d}),fe=x=>Number(x).toLocaleString('fr-CA');
+const TZ='America/Toronto',hr=s=>{const p=new Intl.DateTimeFormat('fr-CA',{timeZone:TZ,hour:'numeric',minute:'2-digit',hour12:false}).formatToParts(new Date(s)),g=t=>p.find(x=>x.type===t).value;return +g('hour')+' h'+(g('minute')==='00'?'':' '+g('minute'))};
+const jl=j=>new Date(j+'T12:00:00').toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'});
+const ST={ok:'Disponible',inc:'Incertain',out:'Out'};
+const TYPES={Ankle:'cheville',Knee:'genou',Back:'dos',Quadriceps:'quadriceps',Hamstring:'ischiojambiers',Personal:'raison personnelle',Rest:'repos',Illness:'maladie',Foot:'pied',Toe:'orteil',Calf:'mollet',Groin:'aine',Hip:'hanche',Shoulder:'épaule',Elbow:'coude',Wrist:'poignet',Hand:'main',Finger:'doigt',Thumb:'pouce',Achilles:"tendon d'Achille",Concussion:'commotion',Thigh:'cuisse',Leg:'jambe',Neck:'cou',Rib:'côte',Ribs:'côtes',Eye:'œil',Oblique:'oblique',Suspension:'suspension',"Coach's Decision":"décision de l'entraîneur"};
+let choix=0,TT=[],D=null,M={},P=[],T=[],A=[],db=null,lu=false,sale=false,occupe=false,ouvert=null;
+const vide=()=>({over:{},ex:[],lock:[]});
+let ed=vide(),reg={gtd:false,avenir:false,max:16,cible:210,src:'mienne',but:'moyenne',per:'1',bonus:{},jouee:null};
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+
+function calc(){
+  const z=D.demain,deux=reg.per==='2'&&z?.matchs.length,m1=new Set(),ici=p=>new Date(M[p.m].date)<=new Date()||!/scheduled/i.test(M[p.m].etat);let L=D.joueurs;
+  // Deux jours : un joueur qui joue les deux soirs compte pour son premier match (le second si le premier est commencé et qu'on ne veut que les matchs à venir).
+  if(deux){L=D.joueurs.filter(p=>!(reg.avenir&&ici(p)&&z.joueurs.some(x=>x.id===p.id)));for(const p of L)m1.add(p.id);const s=new Set(z.joueurs.map(p=>p.id));
+    L=[...L.map(p=>s.has(p.id)?{...p,bis:1}:p),...z.joueurs.filter(p=>!m1.has(p.id)).map(p=>({...p,dem:1}))]}
+  P=L.map(p=>{const o=ed.over[p.id]||{},m=M[p.m],b=p.bl;
+    const st=o.st||(!b?'ok':/^(OUT|OFS)$/i.test(b.status)?'out':'inc');
+    const sor=p.proj??0,mi=p.mien;let proj=reg.src==='sorare'||!mi?sor:mi.v,moy=false;
+    if(st!=='out'&&sor<1&&(o.st||p.proj==null)){proj=p.sai||0;moy=true}
+    if(st==='out')proj=0;
+    const bo=1+(reg.bonus?.[p.id]||0)/100;
+    const sd=!moy&&mi&&proj===mi.v?mi.sd:Math.sqrt(Math.max(5,proj))*(D.modele?.base||1.9);
+    return{...p,o,match:m,st,proj:proj*bo,moy,bo,sd:sd*bo,sor:st==='out'?0:sor*bo,et:o.et??p.et,parti:new Date(m.date)<=new Date()||!/scheduled/i.test(m.etat)}});
+}
+const dispo=p=>p.et!=null&&p.proj>0&&p.st!=='out'&&!ed.ex.includes(p.id)&&(ed.lock.includes(p.id)||((reg.gtd||p.st!=='inc')&&(!reg.avenir||!p.parti)));
+// Sac à dos exact : k joueurs, budget compté en demi-étoiles.
+const loi=()=>D.modele?.loi||{q:.023,k:.91,lam:[0,.01,.03,.07,.15,.3,-.01,-.03,-.07]};
+const va=p=>{const{q,k}=loi();return(1-q)*(k*p.sd)**2+q*(1-q)*p.proj**2};
+// Loi normale du total : scores indépendants, petite part de joueurs qui finalement ne jouent pas.
+function chance(e,T){if(e.length<5)return 0;const m=e.reduce((s,p)=>s+p.proj*(1-loi().q),0),z=(m-T)/Math.sqrt(e.reduce((s,p)=>s+va(p),0)),x=Math.abs(z)/Math.SQRT2,t=1/(1+.3275911*x),
+  h=.5*t*(.254829592+t*(-.284496736+t*(1.421413741+t*(-1.453152027+t*1.061405429))))*Math.exp(-x*x);return z>0?1-h:h}
+function viser(ps,verr,max,T){let b=null,c=-1;for(const l of loi().lam){const e=optimum(ps,verr,max,5,p=>p.proj*(1-loi().q)+l*va(p)),x=e?chance(e,T):-1;if(x>c+1e-9){c=x;b=e;viser.l=l}}return b}
+const pc=x=>x<.01?'moins de 1 %':x>.99?'plus de 99 %':Math.round(x*100)+' %';
+function optimum(ps,verr,max,n=5,f=p=>p.proj){
+  const cap=Math.round(max*2)-verr.reduce((s,p)=>s+Math.round(p.et*2),0),k=n-verr.length;
+  if(cap<0||k<0)return null;
+  let t=Array.from({length:k+1},()=>Array(cap+1).fill(null));t[0].fill({v:0,l:null});
+  for(const p of ps){const c=Math.round(p.et*2),w=f(p);for(let i=k;i>0;i--)for(let s=cap;s>=c;s--){const a=t[i-1][s-c];if(a&&(!t[i][s]||a.v+w>t[i][s].v+1e-9))t[i][s]={v:a.v+w,l:[p,a.l]}}}
+  let x=t[k][cap];if(!x)return null;const r=[...verr];for(let l=x.l;l;l=l[1])r.push(l[0]);
+  return r.sort((a,b)=>b.proj-a.proj);
+}
+// Meilleure équipe qui partage au plus trois joueurs avec chacune des équipes déjà proposées.
+function autre(ps,verr,max,f,prec){const cap=Math.round(max*2)-verr.reduce((s,p)=>s+Math.round(p.et*2),0),k=5-verr.length,S=prec.map(e=>new Set(e.map(p=>p.id))),N=prec.length,Z=4**N;
+  let z0=0;for(let j=0;j<N;j++){const c=verr.filter(p=>S[j].has(p.id)).length;if(c>3)return null;z0+=c*4**j}
+  if(cap<0||k<1)return null;const W=(cap+1)*Z,t=Array.from({length:k+1},()=>({v:new Float64Array(W).fill(-1e9),l:Array(W)}));for(let s=0;s<=cap;s++)t[0].v[s*Z+z0]=0;
+  for(const p of ps){const c=Math.round(p.et*2),w=f(p),d=S.map(x=>x.has(p.id)?1:0);for(let i=k;i>0;i--){const A=t[i-1],B=t[i];for(let s=cap;s>=c;s--)for(let z=0;z<Z;z++){const a=A.v[(s-c)*Z+z];if(a<-1e8)continue;
+    let q=z,ok=1;for(let j=0;j<N;j++)if(d[j]){if(((z/4**j)|0)%4===3){ok=0;break}q+=4**j}if(!ok)continue;const g=s*Z+q;if(a+w>B.v[g]+1e-9){B.v[g]=a+w;B.l[g]=[p,A.l[(s-c)*Z+z]]}}}}
+  let b=-1e8,l=null;for(let z=0;z<Z;z++){const g=cap*Z+z;if(t[k].v[g]>b){b=t[k].v[g];l=t[k].l[g]}}if(!l)return null;const r=[...verr];for(;l;l=l[1])r.push(l[0]);return r.sort((a,b)=>b.proj-a.proj)}
+function options(eq,ps,max){const tot=eq.reduce((s,p)=>s+p.et,0),pris=new Set(eq.map(p=>p.id));
+  return eq.map(p=>{const a=ps.filter(x=>!pris.has(x.id)&&x.et<=max-tot+p.et+1e-9).sort((a,b)=>reg.but==='chance'?chance(eq.map(y=>y===p?b:y),reg.cible)-chance(eq.map(y=>y===p?a:y),reg.cible):b.proj-a.proj)[0];if(a)pris.add(a.id);return a||null})}
+const etq=p=>{const t=p.bl&&TYPES[p.bl.kind];return`<span class="st ${p.st}">${ST[p.st]}</span>${p.st!=='ok'&&!p.o.st&&t?' ('+t+')':''}${p.o.st?' (corrigé)':''}`};
+const aff=p=>`${E(p.match.v)} à ${E(p.match.r)}, ${p.dem?'demain ':''}${hr(p.match.date)}`;
+const rang=(p,i)=>`<div class="r rk"><span class="n">${i}</span><button class="j" data-p="${E(p.id)}"><span class="nom">${E(p.n)}</span><br><span class="sub">${E(p.eq)} · ${fe(p.et)} ★ · ${aff(p)} · ${etq(p)}</span></button><div class="pt">${f(p.proj)}<small>Sorare ${f(p.sor)}</small></div></div>`;
+
+const veille=j=>{const d=new Date(j+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)};
+function joueeActive(){const j=reg.jouee;return j&&(j.jour===D.jour||(j.per==='2'&&j.jour===veille(D.jour)))?j:null}
+function alerte(){const j=joueeActive(),h=[];
+  $('jouer').hidden=!T.length||!!(j&&T.every(p=>j.eq.some(x=>x.id===p.id)));
+  if(j){const pris=new Set(j.eq.map(x=>x.id)),tot=j.eq.reduce((s,x)=>s+x.et,0);let reste=reg.max-tot;
+    const tous=[...P,...(D.demain&&j.per==='2'&&reg.per!=='2'?D.demain.joueurs.filter(x=>!P.some(p=>p.id===x.id)).map(x=>({...x,match:M[x.m],dem:1,proj:x.mien?.v??x.proj??0,st:ed.over[x.id]?.st||(!x.bl?'ok':/^(OUT|OFS)$/i.test(x.bl.status)?'out':'inc'),o:{},parti:false})):[])];
+    for(const x of j.eq){const p=tous.find(q=>q.id===x.id);if(!p||p.parti||p.st==='ok'||(p.st===x.st&&p.st==='inc'))continue;
+      const r=tous.filter(q=>!pris.has(q.id)&&!q.parti&&q.st==='ok'&&q.et!=null&&q.et<=Math.max(0,reste)+x.et+1e-9&&!ed.ex.includes(q.id)&&(j.per==='2'||!q.dem)).sort((a,b)=>b.proj-a.proj)[0];if(r){pris.add(r.id);reste-=r.et-x.et}
+      h.push(`<p><b>${E(p.n)}</b> est ${p.st==='out'?'out':'incertain'}${p.bl&&TYPES[p.bl.kind]?' ('+TYPES[p.bl.kind]+')':''}. ${r?`${p.st==='out'?'Remplace-le par':"S'il ne joue pas, prends"} <b>${E(r.n)}</b> (${E(r.eq)}, ${fe(r.et)} ★, ${f(r.proj)} points, ${aff(r)}).`:'Aucun remplaçant disponible sous la limite.'}</p>`)}
+    const act='<div class="act"><button data-j="raz">Oublier cette équipe</button></div>';
+    $('alerte').innerHTML=h.length?`<div>${h.join('')}<p class="sub">Change ta compo dans Sorare, si elle est encore modifiable.</p>${act}</div>`:`<div class="ok"><p>Ton équipe jouée : ${j.eq.map(x=>E(x.n)).join(', ')}. Aucun nouveau problème signalé à la dernière mise à jour.</p>${act}</div>`;return}
+  const p=(D.modele?.reco||[]).map(i=>P.find(p=>p.id===i)).filter(p=>p&&p.st!=='ok'&&!p.parti&&!T.includes(p));
+  $('alerte').innerHTML=p.length?`<div><p>${p.map(x=>`<b>${E(x.n)}</b> est maintenant ${x.st==='out'?'out':'incertain'}`).join(', ')}. ${p.length>1?'Ils étaient recommandés':'Ce joueur était recommandé'} plus tôt aujourd'hui. Les équipes ci-dessous en tiennent déjà compte.</p></div>`:''}
+function dormeurs(){const l=P.filter(p=>p.st==='ok'&&!p.parti&&!p.moy&&p.mien?.moy!=null&&p.et<=2.5&&p.mien.v>=15&&p.mien.min-p.mien.hab>=2).sort((a,b)=>(a.mien.rv<20)-(b.mien.rv<20)||(b.mien.v-b.mien.moy-10)/b.mien.sd-(a.mien.v-a.mien.moy-10)/a.mien.sd).slice(0,10);
+  $('sleep').hidden=!D.modele?.reco;
+  $('sl').innerHTML=l.map((p,i)=>{const m=p.mien,g=P.filter(x=>x.eq===p.eq&&x.m===p.m&&x.st==='inc'&&x.mien?.hab>=20).map(x=>x.n);
+    return`<div class="r rk"><span class="n">${i+1}</span><button class="j" data-p="${E(p.id)}"><span class="nom">${E(p.n)}</span> <span class="sub">${E(p.eq)} · ${fe(p.et)} ★ · ${aff(p)}</span><br>${f(m.min,0)} minutes attendues, contre ${f(m.hab,0)} d'habitude${m.rv>=20&&m.rec.length?`, avec ${m.rec.slice(0,2).map(E).join(' et ')} ${m.rec.length>1?'absents':'absent'}`:', sans absence récente importante'}. Peut atteindre ${f(m.haut*p.bo,0)} points environ 1 fois sur 5.${g.length?` <b>À surveiller :</b> ${g.map(E).join(' et ')}, incertain${g.length>1?'s':''}. Une absence pourrait libérer d'autres minutes.`:''}</button><div class="pt">${f(p.proj)}<small>moyenne ${f(m.moy,0)}</small></div></div>`}).join('')||'<p>Aucun joueur ne répond à ces critères pour le moment.</p>'}
+function bilan(){const m=D.modele;$('suivi').hidden=!m;if(!m)return;const e=m.essai,g=(1-e.mienne/e.sorare)*100;
+  $('sut').textContent=g>0?`La projection combinée se trompe un peu moins que Sorare`:'La projection combinée ne bat pas Sorare pour le moment';
+  $('sup').textContent=`Essai sur ${fe(e.n)} performances de ${e.soirs} soirs déjà joués cette saison, chacune prédite sans connaître la suite. L'erreur moyenne ${g>0?'baisse':'monte'} de ${f(Math.abs(g))} %. Le gain est petit : sur un seul soir, la chance pèse beaucoup plus. Pour l'essai, les absents de dernière minute étaient connus, donc une lecture faite le matin est moins sûre.`;
+  $('sub').innerHTML=[['Projection combinée',e.mienne],['Sorare seul',e.sorare]].map(([n,v])=>`<div class="r"><div>${n}</div><div class="pt">${f(v,2)}<small>points d'erreur</small></div><div class="bar"><i style="width:${v/Math.max(e.mienne,e.sorare)*100}%"></i></div></div>`).join('');
+  $('sus').innerHTML=[...m.soirs].reverse().map(s=>{const q=s.eq.mienne,r=s.eq.sorare;return`<div class="r"><div><span class="nom">${E(jl(s.jour))}</span><br><span class="sub">Erreur moyenne : ${f(s.mienne/s.n)} pour la projection combinée, ${f(s.sorare/s.n)} pour Sorare${q?`<br>Équipe proposée : ${f(q.prevu)} prévus${r?`. Équipe Sorare : ${f(r.reel)} obtenus`:''}`:''}${s.eq.chance?`<br>Meilleures chances (210) : ${pc(s.chance.chance)} annoncés, ${f(s.eq.chance.reel)} obtenus`:''}${s.sleep?`<br>Sleepers : ${s.sleep[1]} sur ${s.sleep[0]} au-dessus de leur moyenne, dont ${s.sleep[2]} d'au moins 10 points`:''}</span></div>${q?`<div class="pt">${f(q.reel)}<small>obtenus</small></div>`:''}</div>`}).join('')||'<p class="sub">Le premier résultat réel arrivera après les matchs de ce soir.</p>'}
+function raisons(p){const m=p.mien;if(!m)return'<p class="sub" style="margin-top:10px">Pas assez de matchs joués cette saison pour la projection combinée. Celle de Sorare est utilisée.</p>';
+  const d=m.min-m.hab,l=[`${f(m.min,0)} minutes attendues, contre ${f(m.hab,0)} en moyenne cette saison${d>=2?' : il joue plus que d\'habitude':d<=-2?' : il joue moins que d\'habitude':''}`,`${f(m.ppm,2)} point Sorare par minute`];
+  if(m.abs.length)l.push(`Réguliers absents dans son équipe : ${m.abs.map(E).join(', ')}`);
+  const c=[];if(Math.abs(m.forme)>=1.5)c.push(`${m.forme>0?'en hausse':'en baisse'} de ${f(Math.abs(m.forme))} points sur ses derniers matchs`);if(Math.abs(m.opp)>=2)c.push(`adversaire qui accorde ${f(Math.abs(m.opp),0)} % de ${m.opp>0?'plus':'moins'} que la moyenne`);c.push(m.dom?'à domicile':"à l'extérieur");if(m.b2b)c.push('deuxième match en deux soirs');
+  return`<p style="margin:14px 0 4px;font-weight:600">Ce qui entre dans la projection combinée</p><ul style="margin:0;padding-left:20px">${l.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:8px"><b>À titre indicatif :</b> ${c.join(', ')}. Ces facteurs n'ont pas rendu les projections plus justes dans l'essai, donc ils ne changent pas le chiffre.</p>`}
+function rendre(){
+  if(!D)return;calc();
+  const ps=P.filter(dispo),verr=ps.filter(p=>ed.lock.includes(p.id));
+  const lib=ps.filter(p=>!ed.lock.includes(p.id)),TM=optimum(lib,verr,reg.max)||[],TC=viser(lib,verr,reg.max,reg.cible)||[];
+  const T1=reg.but==='chance'?TC:TM,fo=reg.but==='chance'?p=>p.proj*(1-loi().q)+(viser.l||0)*va(p):p=>p.proj;
+  TT=T1.length?[T1]:[];while(TT.length&&TT.length<3){const e=autre(lib,verr,reg.max,fo,TT);if(!e)break;TT.push(e)}
+  if(choix>=TT.length)choix=0;T=TT[choix]||[];
+  $('eqs').innerHTML=TT.length<2?'':TT.map((e,i)=>`<button data-e="${i}" aria-pressed="${i===choix}" class="${i===choix?'p':''}">Équipe ${i+1}<br><b>${f(e.reduce((s,p)=>s+p.proj,0))}</b></button>`).join('');
+  A=T.length?options(T,ps,reg.max):[];
+  const tot=T.reduce((s,p)=>s+p.proj,0),et=T.reduce((s,p)=>s+p.et,0);
+  const deux=reg.per==='2'&&D.demain?.matchs.length,MS=deux?[...D.matchs,...D.demain.matchs.map(m=>({...m,dem:1}))]:D.matchs;
+  $('titre').textContent=deux?'Équipe du '+new Date(D.jour+'T12:00').getDate()+' et du '+new Date(D.demain.jour+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'long'}):'Équipe du '+jl(D.jour);
+  $('per').value=reg.per;$('per').disabled=!D.demain;$('h2j').hidden=reg.per!=='2';
+  $('h2j').textContent=D.demain&&!D.demain.matchs.length?'Aucun match demain : seuls ceux de ce soir comptent.':`Si un joueur joue les deux soirs, seul son premier match compte. C'est une hypothèse prudente : je n'ai pas trouvé la règle écrite de Sorare pour ce mode. Les statuts et projections de demain sont moins sûrs que ceux de ce soir. Sur 26 paires de soirs déjà joués, choisir sur deux jours aurait donné environ 9 points de plus par équipe.`;
+  const soir=new Date(Date.now()-4*36e5).toLocaleDateString('en-CA',{timeZone:TZ}),mj=new Date(D.maj);
+  $('maj').textContent='Données Sorare du '+mj.toLocaleDateString('fr-CA',{timeZone:TZ,day:'numeric',month:'long'})+' à '+hr(D.maj)+", heure de l'Est";
+  $('avis').hidden=D.jour===soir;$('avis').textContent=D.jour<soir?(!pret?'Recherche des données du jour…':db?"Ces données sont celles d'une soirée passée. La prochaine mise à jour n'est pas encore arrivée.":"Ces données sont celles d'une soirée passée. La prochaine mise à jour n'est pas encore arrivée."):'';if(D.jour>soir)$('avis').hidden=true;
+  const pos=[[50,15],[18,40],[82,40],[30,74],[70,74]];
+  $('toks').innerHTML=T.map((p,i)=>`<button class="tok" data-p="${E(p.id)}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><b>${E(p.n)}</b><span>${E(p.eq)} · ${fe(p.et)} ★${p.bo>1?' · +'+Math.round(p.bo*100-100)+' %':''}</span><span class="gros">${f(p.proj)}</span><span>Sorare ${f(p.sor)}</span>${p.st==='inc'?'<span class="st inc">Incertain</span>':p.parti?'<span>Commencé</span>':p.dem?'<span><b style="font-size:15px">Demain</b></span>':deux?'<span>Ce soir</span>':''}</button>`).join('');
+  $('total').textContent=T.length?f(tot):'–';$('etoiles').textContent=T.length?fe(et)+' / '+fe(reg.max):'–';
+  $('jg').style.width=Math.min(100,reg.cible?tot/reg.cible*100:0)+'%';
+  $('obj').textContent=!T.length?'':tot>=reg.cible?`Objectif de ${reg.cible} atteint en projection.`:`Il manque ${f(reg.cible-tot)} points pour l'objectif de ${reg.cible}.`;
+  const ch=ed.lock.length+ed.ex.length;
+  $('tsor').textContent=T.length?`Selon Sorare seul : ${f(T.reduce((s,p)=>s+p.sor,0))} points.`:'';$('t20').textContent=deux?'Top 20 des deux jours':'Top 20 du soir';$('src').value=reg.src;$('but').value=reg.but;$('oc').textContent=`Meilleures chances d'atteindre ${reg.cible}`;
+  const li=(n,t,k)=>`<div class="r" style="padding:7px 0"><div>${reg.but===k?`<b>${n}</b>`:n}<br><span class="sub">${f(t.reduce((s,p)=>s+p.proj,0))} points projetés</span></div><div class="pt">${pc(chance(t,reg.cible))}</div></div>`,mm_=TM.length&&TM.every(p=>TC.includes(p));
+  const nc=TC.filter(p=>!TM.includes(p)),nm=TM.filter(p=>!TC.includes(p));
+  $('ch').innerHTML=!TM.length?'':choix?`<p style="font-weight:600;margin-top:14px">Chance d'atteindre ${reg.cible} points</p>`+li('Équipe '+(choix+1),T,reg.but):`<p style="font-weight:600;margin-top:14px">Chance d'atteindre ${reg.cible} points</p>`+(mm_?li('Même équipe dans les deux modes',TM,reg.but):li('Meilleur total moyen',TM,'moyenne')+li('Meilleures chances',TC,'chance')+`<p class="sub">Les meilleures chances prennent ${nc.map(p=>E(p.n)).join(' et ')} au lieu de ${nm.map(p=>E(p.n)).join(' et ')}.</p>`)+(T.some(p=>p.st==='inc')?`<p class="sub">Ce calcul suppose que les joueurs incertains jouent.</p>`:'');
+  $('note').textContent=!T.length?(MS.length?"Aucune équipe de cinq ne respecte ces choix. Remonte la limite d'étoiles ou libère un joueur.":'Aucun match NBA ce soir.'):ch?`${ed.lock.length} joueur(s) gardé(s) et ${ed.ex.length} écarté(s) par toi.`:(reg.but==='chance'?"Équipe la plus susceptible d'atteindre l'objectif parmi tous les joueurs admissibles.":'Meilleur total possible parmi tous les joueurs admissibles.')+(deux?` ${T.filter(p=>p.dem).length} joueur(s) sur 5 jouent demain.`:'');
+  if(choix&&T.length)$('note').textContent=`Équipe ${choix+1} : au moins deux joueurs différents des autres équipes proposées.`;
+  const nb=T.filter(p=>p.bo>1).length;if(nb)$('note').textContent+=` ${nb} bonus de carte compté(s).`;
+  $('best').hidden=!ch;alerte();
+  for(const k of['gtd','avenir'])$(k).checked=reg[k];for(const k of['max','cible'])if(document.activeElement!==$(k))$(k).value=reg[k];
+  const ce=chance(T,reg.cible),ch2=reg.but==='chance';
+  $('pq').textContent=!T.length?'':(ch2?`Pour chaque équipe possible, l'appli combine la projection des joueurs et l'ampleur habituelle de leurs variations, puis garde celle qui a le plus de chances d'atteindre ${reg.cible}. Un joueur plus variable peut donc passer devant un joueur plus sûr.`:"L'appli garde les cinq joueurs dont les projections donnent le plus haut total sous la limite d'étoiles.")+' Chaque option alternative respecte la limite.';
+  $('alt').innerHTML=T.map((p,i)=>{const a=A[i],me=ps.filter(x=>x.et===p.et).sort((x,y)=>y.proj-x.proj),n=me.indexOf(p)+1,m=reg.src!=='sorare'&&!p.moy&&p.mien,h=[];
+    h.push(ed.lock.includes(p.id)?"Tu as choisi de le garder.":me.length>1?`${n===1?'Meilleure projection':n+'e projection'} des ${me.length} joueurs admissibles à ${fe(p.et)} ★.`:`Seul joueur admissible à ${fe(p.et)} ★.`);
+    if(ch2&&m)h.push(`Environ 1 fois sur 5, il dépasse ${f(m.haut*p.bo,0)} points.`);
+    if(m){const d=m.min-m.hab;h.push(`${f(m.min,0)} minutes attendues${Math.abs(d)>=2?`, contre ${f(m.hab,0)} d'habitude`:', comme d\'habitude'}${d>=2&&m.abs.length?`, avec ${m.abs.slice(0,2).map(E).join(' et ')} ${m.abs.length>1?'absents':'absent'}`:''}.`)}
+    if(p.bo>1)h.push(`Bonus de carte de ${Math.round(p.bo*100-100)} % compté.`);
+    if(a){const c=chance(T.map(x=>x===p?a:x),reg.cible),de=p.proj-a.proj,t=`${f(Math.abs(de))} points ${de>=0?'de moins':'de plus'}`;h.push(ch2&&pc(c)!==pc(ce)?`Avec ${E(a.n)} à sa place, la chance passe de ${pc(ce)} à ${pc(c)}.`:ch2?`Avec ${E(a.n)} à sa place, la chance reste autour de ${pc(c)}, pour ${t} en moyenne.`:`${E(a.n)} à sa place donnerait ${t}.`)}
+    return`<div class="r"><button class="j" data-p="${E(p.id)}" style="grid-column:1/-1"><span class="nom">${E(p.n)}</span> <span class="sub">${fe(p.et)} ★ · ${f(p.proj)} points</span></button><p style="grid-column:1/-1;margin-bottom:6px">${h.join(' ')}</p>${a?`<button class="j" data-p="${E(a.id)}"><span class="sub">Option alternative</span><br><b>${E(a.n)}</b> <span class="sub">${E(a.eq)} · ${fe(a.et)} ★ · ${f(a.proj)} points · ${a.dem?'demain · ':''}${etq(a)}</span></button><button data-x="${i}" aria-label="Prendre ${E(a.n)} à la place de ${E(p.n)}">Prendre</button>`:'<span class="sub">Aucune option alternative sous la limite.</span>'}</div>`}).join('');
+  liste();dormeurs();bilan();
+  const mm=MS.map(m=>({...m,pt:P.filter(p=>p.m===m.id).reduce((s,p)=>s+(p.st==='out'?0:p.s?.pts||0),0)})),lg=mm.length&&mm.every(m=>m.ligne);
+  const v=m=>lg?m.ligne:m.pt;mm.sort((a,b)=>v(b)-v(a)||b.pt-a.pt);const hi=mm[0]?v(mm[0]):1;
+  $('mt').textContent=mm[0]?`${mm[0].vn} à ${mm[0].rn} : le match à surveiller`:'Matchs';
+  $('ms').textContent=lg?'Total de points attendu selon les lignes de paris, puis selon la somme des projections de Sorare.':'Total de points attendu : somme des points projetés par Sorare pour chaque joueur.';
+  $('mat').innerHTML=mm.map(m=>`<div class="r"><div><span class="nom">${E(m.vn)} à ${E(m.rn)}</span><br><span class="sub">${m.dem?'Demain ':''}${hr(m.date)}${lg?` · Sorare : ${f(m.pt)}`:''}</span></div><div class="pt">${f(v(m))}</div><div class="bar"><i style="width:${v(m)/hi*100}%"></i></div></div>`).join('');
+  $('abs').innerHTML=P.filter(p=>p.st==='out').sort((a,b)=>(b.sai||0)-(a.sai||0)).slice(0,10).map(p=>`<div class="r"><button class="j" data-p="${E(p.id)}"><span class="nom">${E(p.n)}</span><br><span class="sub">${E(p.eq)} · ${etq(p)}</span></button><div class="pt">${f(p.sai,0)}<small>moyenne</small></div></div>`).join('')||'<p>Aucun absent signalé.</p>';
+}
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function liste(){const s=plat($('rech').value.trim()),r=[...P].filter(p=>p.proj>0||s).sort((a,b)=>b.proj-a.proj||(b.sai||0)-(a.sai||0)),rk=new Map(r.map((p,i)=>[p.id,i+1]));
+  const l=s?r.filter(p=>plat(p.n+' '+p.eq+' '+(p.eq===p.match.v?p.match.vn:p.match.rn)).includes(s)).slice(0,30):r.slice(0,20);
+  $('top').innerHTML=l.map(p=>rang(p,rk.get(p.id))).join('')||'<p>Aucun joueur trouvé.</p>'}
+
+function fiche(id){const p=P.find(x=>x.id===id);if(!p)return;ouvert=id;
+  const c=p.s?[['Points',p.s.pts,1],['Rebonds',p.s.reb,1.2],['Passes',p.s.pas,1.5],['Interceptions',p.s.int,3],['Contres',p.s.ctr,3],['Paniers à 3 pts',p.s.t3,1],['Pertes de balle',p.s.bp,-2]]:[];
+  const hi=Math.max(1,...c.map(x=>Math.abs((x[1]||0)*x[2]))),mx=Math.max(1,...p.raw);
+  $('dlg').innerHTML=`<h3 id="dn">${E(p.n)}</h3><p class="sub">${E(p.eq)} · ${aff(p)} · ${etq(p)}</p>
+  <p style="margin:8px 0">${p.moy?`${f(p.proj)} points, sa moyenne de la saison, faute de projection.`:p.mien&&p.st!=='out'?`<span class="pt">${f(p.mien.v*p.bo)}</span> points selon la projection combinée, <span class="pt">${f(p.sor)}</span> selon Sorare. Environ 6 fois sur 10, il devrait finir entre ${f(p.mien.bas*p.bo,0)} et ${f(p.mien.haut*p.bo,0)}.${p.bo>1?' Bonus compris.':''}`:`${f(p.proj)} points projetés.`} Moyenne : ${f(p.l10,0)} sur 10 matchs, ${f(p.sai,0)} cette saison.</p>
+  ${p.bis?'<p class="sub">Il joue aussi demain. Seul le match de ce soir est compté.</p>':''}
+  <div class="duo"><label class="sub" for="fe">Étoiles<select id="fe">${[1,1.5,2,2.5,3,3.5,4,4.5,5].map(x=>`<option value="${x}" ${x===p.et?'selected':''}>${fe(x)} ★</option>`).join('')}</select></label>
+  <label class="sub" for="fs">Statut<select id="fs">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===p.st?'selected':''}>${v}</option>`).join('')}</select></label></div>
+  <label class="sub" for="fb" style="display:block;margin-top:10px">Bonus de ta carte<select id="fb">${[[0,'Aucun'],[5,'Shiny (+5 %)'],[10,'Holo (+10 %)']].map(([v,n])=>`<option value="${v}" ${v===(reg.bonus?.[p.id]||0)?'selected':''}>${n}</option>`).join('')}</select></label>
+  <div class="act"><button class="p" data-a="lock">${ed.lock.includes(id)?'Ne plus garder':"Garder dans l'équipe"}</button><button data-a="ex">${ed.ex.includes(id)?'Ne plus écarter':'Écarter'}</button>${Object.keys(p.o).length?'<button data-a="raz">Valeurs de Sorare</button>':''}<button data-a="fin">Fermer</button></div>
+  ${p.st==='out'?'':raisons(p)}
+  ${p.raw.length?`<p style="margin-top:16px;font-weight:600">Derniers matchs, le plus récent à gauche</p><div class="l10" style="padding-top:20px">${p.raw.map(x=>`<span style="height:${Math.max(2,x/mx*100)}%"><em>${f(x,0)}</em></span>`).join('')}</div>`:''}
+  ${c.length&&p.s.pts?`<p style="margin:14px 0 6px;font-weight:600">D'où viennent les points projetés par Sorare</p><div class="det">${c.map(([n,x,k])=>`<span>${n} (${f(x)})</span><span class="bar"><i style="width:${Math.abs(x*k)/hi*100}%"></i></span><span>${f(x*k)}</span>`).join('')}</div>`:''}`;
+  if(!$('dlg').open)$('dlg').showModal()}
+
+const bascule=(l,id)=>l.includes(id)?l.filter(x=>x!==id):[...l,id];
+function corrige(id,k,v){const o={...ed.over[id]},b=P.find(p=>p.id===id);delete o[k];
+  const src=k==='et'?[...D.joueurs,...(D.demain?.joueurs||[])].find(p=>p.id===id).et:!b.bl?'ok':/^(OUT|OFS)$/i.test(b.bl.status)?'out':'inc';
+  if(v!==src)o[k]=v;ed.over={...ed.over};if(Object.keys(o).length)ed.over[id]=o;else delete ed.over[id]}
+function change(){if(!D)return;ls('sorare-ed-'+D.jour,ed);ls('sorare-reg',reg);sale=true;rendre();sauver()}
+async function sauver(){if(!db||!lu||!sale||occupe)return;occupe=true;sale=false;
+  try{await db.doc('soirs/'+D.jour).set(JSON.parse(JSON.stringify(ed)));await db.doc('reglages/general').set({...reg});$('sauve').textContent=COMPTE}
+  catch{sale=true;$('sauve').textContent="Tes changements sont gardés sur cet appareil, mais l'enregistrement dans ton compte a échoué."}
+  occupe=false;if(sale&&lu)setTimeout(sauver,15000)}
+
+const ONG=['equipe','pourquoi','sleepers','joueurs','plus'];
+function aller(t,h=1){if(!ONG.includes(t))t='equipe';document.body.dataset.t=t;for(const b of document.querySelectorAll('#nav button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(h){if(t==='plus'&&innerWidth>759)$('regl').scrollIntoView();else scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch{}}}
+aller(location.hash.slice(1),0);addEventListener('hashchange',()=>aller(location.hash.slice(1)));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)return aller(b.dataset.t);if(b.id==='versreg')return aller('plus');
+  if(b.dataset.e){choix=+b.dataset.e;rendre()}
+  if(b.dataset.p)fiche(b.dataset.p);
+  if(b.dataset.x){const i=+b.dataset.x,a=A[i],o=T[i];ed.lock=[...T.filter(p=>p!==o),a].map(p=>p.id);ed.ex=[...new Set([...ed.ex.filter(x=>x!==a.id),o.id])];choix=0;change();aller('equipe')}
+  if(b.dataset.v){const r=trouve[+b.dataset.v];corrige(r.id,'st',r.st);trouve[+b.dataset.v]=null;b.replaceWith('Appliqué');change()}
+  if(b.dataset.j){reg.jouee=null;change()}
+  const a=b.dataset.a,id=ouvert;if(!a)return;
+  if(a==='lock'){ed.lock=bascule(ed.lock,id);ed.ex=ed.ex.filter(x=>x!==id);change()}
+  if(a==='ex'){ed.ex=bascule(ed.ex,id);ed.lock=ed.lock.filter(x=>x!==id);change()}
+  if(a==='raz'){delete ed.over[id];change();return fiche(id)}
+  $('dlg').close()});
+$('dlg').addEventListener('change',e=>{if(e.target.id==='fe')corrige(ouvert,'et',+e.target.value);if(e.target.id==='fs')corrige(ouvert,'st',e.target.value);if(e.target.id==='fb'){const b={...reg.bonus};if(+e.target.value)b[ouvert]=+e.target.value;else delete b[ouvert];reg.bonus=b}change();fiche(ouvert)});
+$('best').onclick=()=>{ed.lock=[];ed.ex=[];choix=0;change()};
+for(const k of['gtd','avenir'])$(k).onchange=e=>{reg[k]=e.target.checked;change()};
+$('jouer').onclick=()=>{reg.jouee={jour:D.jour,per:reg.per,eq:T.map(p=>({id:p.id,n:p.n,et:p.et,st:p.st}))};change()};
+$('per').onchange=e=>{reg.per=e.target.value;change()};
+$('but').onchange=e=>{reg.but=e.target.value;change()};
+$('src').onchange=e=>{reg.src=e.target.value;change()};
+for(const k of['max','cible'])$(k).onchange=e=>{const v=parseFloat(e.target.value);if(v>=(k==='max'?5:0)&&v<=(k==='max'?25:500))reg[k]=k==='max'?Math.round(v*2)/2:Math.round(v);e.target.value=reg[k];change()};
+$('rech').oninput=()=>{if(D)liste()};
+$('copier').onclick=async()=>{const t=T.map((p,i)=>`${p.n} (${p.eq}${p.dem?', demain':''}), ${fe(p.et)} étoiles, ${f(p.proj)} pts${A[i]?`. Option : ${A[i].n}`:''}`).join('\n')+`\nTotal : ${$('total').textContent} pts, ${$('etoiles').textContent} étoiles`;
+  try{await navigator.clipboard.writeText(t);$('copier').textContent='Copié'}catch{$('copier').textContent='Copie refusée'}setTimeout(()=>$('copier').textContent="Copier l'équipe",2000)};
+
+let trouve=[],sample=null;
+$('chercher').onclick=async()=>{if(!D||!sample)return;const b=$('chercher');b.disabled=true;$('vres').innerHTML='';$('vmsg').textContent='Recherche en cours, cela peut prendre une minute…';
+  const c=[...new Map([...T,...A.filter(Boolean),...[...P].filter(p=>p.st==='inc').sort((x,y)=>y.proj-x.proj).slice(0,8)].map(p=>[p.id,p])).values()];
+  try{const r=await sample.json(`Cherche sur le web le statut le plus récent de ces joueurs NBA pour les matchs du ${D.jour}${reg.per==='2'&&D.demain?' et du '+D.demain.jour:''} (heure de l'Est) : ${c.map(p=>p.n+' ('+p.eq+')').join(', ')}. N'utilise que des nouvelles publiées le ${D.jour} ou la veille. Réponds seulement par un tableau JSON, un objet par joueur pour qui tu as trouvé une source : {"nom":"nom exact de la liste","statut":"ok"|"inc"|"out","raison":"une courte phrase en français avec la date de la nouvelle","url":"https://..."}. Omets tout joueur sans source datée. N'invente rien.`,{webSearch:true});
+    const l=(Array.isArray(r)?r:[]).map(x=>{const p=c.find(p=>plat(p.n)===plat(String(x?.nom||'')));return p&&ST[x.statut]?{id:p.id,n:p.n,av:p.st,st:x.statut,ra:x.raison,url:/^https:\/\//.test(x.url)?x.url:''}:null}).filter(Boolean);
+    trouve=l;const d=l.filter(x=>x.st!==x.av).length;
+    $('vmsg').textContent=`${l.length} joueur(s) sur ${c.length} avec une nouvelle datée, dont ${d} statut(s) différent(s). Vérifie la source avant d'appliquer.`;
+    $('vres').innerHTML=l.map((x,i)=>`<div class="r"><div><span class="nom">${E(x.n)}</span><br><span class="st ${x.st}">${ST[x.st]}</span> · ${E(x.ra)} ${x.url?`<a href="${E(x.url)}">Source</a>`:''}</div>${x.st!==x.av?`<button data-v="${i}">Appliquer</button>`:'<span class="sub">Inchangé</span>'}</div>`).join('')}
+  catch(e){$('vmsg').textContent=e?.code==='rate_limited'?'Limite atteinte. Réessaie dans quelques minutes.':"La vérification n'a pas fonctionné. Les données de Sorare restent en place."}
+  b.disabled=false};
+
+const LOCAL="Tes choix restent sur cet appareil. Personne d'autre ne les voit, et ils n'ont pas de copie ailleurs.";
+const COMPTE='Tes choix sont enregistrés dans ton compte. Toi seul les vois.';let vu=0,pret=false;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;navigator.storage?.persist?.().catch(()=>{});
+const lire=async()=>{const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};
+const poser=d=>{D=d;vu=Date.now();M=Object.fromEntries([...D.matchs,...(D.demain?.matchs||[])].map(m=>[m.id,m]))};
+// Les documents soirs et reglages sont réservés au propriétaire de la page : pour tout autre visiteur, la lecture est refusée et ses choix restent en local.
+async function ouvrir(){lu=false;sale=false;ed={...vide(),...ls('sorare-ed-'+D.jour)};reg={...reg,...ls('sorare-reg')};rendre();await joindre()}
+async function joindre(){
+  if(!db){$('sauve').textContent=LOCAL;return}
+  try{const[a,b,moi]=await Promise.all([db.doc('soirs/'+D.jour).get(),db.doc('reglages/general').get(),use('user').then(u=>u?.isOwner()).catch(()=>null)]);
+    if(!b.exists&&moi!==true){$('sauve').textContent=LOCAL;return}
+    if(a.exists){const r=a.data();ed=sale?{over:{...r.over,...ed.over},ex:ed.ex,lock:ed.lock}:{...vide(),...r}}
+    if(b.exists&&!sale)reg={...reg,...b.data()};
+    lu=true;rendre();$('sauve').textContent=COMPTE;sauver()}catch{$('sauve').textContent=LOCAL}}
+// Un lien partagé peut rester sur une ancienne version de la page, donc de data.json. La collection donnees contient la même chose, toujours à jour (il faut être connecté à Claude pour la lire).
+async function base(){if(!db)return null;try{const l=(await db.collection('donnees').get()).docs.map(x=>x.data()).sort((a,b)=>a.i-b.i),k=l.filter(x=>x.i<l[0].n);return k.length===l[0].n&&k.every(x=>x.maj===l[0].maj)?JSON.parse(k.map(x=>x.t).join('')):null}catch{return null}}
+async function frais(){const l=(await Promise.all([lire().catch(()=>null),base()])).filter(Boolean).sort((a,b)=>new Date(b.maj)-new Date(a.maj));vu=Date.now();return l[0]&&new Date(l[0].maj)>new Date(D.maj)?l[0]:null}
+const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+(async()=>{
+  try{poser(await lire())}catch{$('maj').textContent="Les données n'ont pas pu être chargées. Ferme et rouvre l'appli.";return}
+  await ouvrir();setInterval(rendre,3e5);
+  const attente=setTimeout(()=>{pret=true;rendre()},12000);
+  document.addEventListener('visibilitychange',async()=>{if(document.hidden||Date.now()-vu<6e5)return;const d=await frais(),j=D.jour;if(!d)return;poser(d);if(d.jour===j)rendre();else await ouvrir()});
+  use('sample').then(async s=>{if(s&&(await s.limits()).webSearch){sample=s;$('verif').hidden=false}}).catch(()=>{});
+  db=await use('db');
+  if(db){const d=await base(),j=D.jour;if(d&&new Date(d.maj)>new Date(D.maj)){poser(d);if(d.jour!==j)await ouvrir();else{rendre();await joindre()}}else await joindre()}
+  clearTimeout(attente);pret=true;rendre();
+})();
+}
+</script></body></html>
