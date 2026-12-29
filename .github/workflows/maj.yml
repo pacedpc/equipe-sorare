@@ -54,12 +54,12 @@ jobs:
           key: historique-${{ github.run_id }}
           restore-keys: historique-
       - run: python3 -I rafraichir.py
-        if: inputs.lire != false
+        if: github.event_name != 'workflow_dispatch' || inputs.lire
         env:
           SORTIE: donnees
           APPELS_MIN: '19'
       - uses: actions/cache/save@v6
-        if: always() && inputs.lire != false
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.lire)
         with:
           path: |
             donnees/historique.json
