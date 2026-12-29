@@ -28,6 +28,7 @@ select,input[type=search],input[type=number]{background:var(--bg);border:1px sol
 .court svg{position:absolute;inset:0;width:100%;height:100%}
 .tok{position:absolute;transform:translate(-50%,-50%);width:min(31%,150px);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;text-align:center;display:grid;gap:1px;line-height:1.2;font-weight:500;font-size:14px}
 .tok b{font-size:19px;overflow-wrap:break-word}.tok .gros{font-size:27px;color:var(--vio)}
+#verif{margin-top:10px}#chercher{width:100%;min-height:44px}#vmsg:not(:empty){margin-top:8px}@media(min-width:760px){#chercher{width:auto}}
 #eqs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:12px}#eqs button{padding:6px;line-height:1.25}#eqs b{font:700 22px "Barlow Condensed",sans-serif}
 #alerte>div{border:2px solid var(--rouge);border-radius:10px;padding:12px 14px;margin-top:12px}#alerte .ok{border-color:var(--line)}#alerte p+p{margin-top:8px}
 .score{display:flex;gap:26px;flex-wrap:wrap;align-items:end}
@@ -64,6 +65,7 @@ dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:16px 16px 0 0;
 </style></head><body data-t="equipe">
 <div id="avis" hidden></div>
 <header class="w"><h1 id="titre">Équipe de ce soir</h1><p class="sub" id="maj">Chargement des données…</p>
+<div id="verif"><button id="chercher">Mettre à jour les blessures</button><p id="vmsg" class="sub" role="status"></p><div id="vres"></div></div>
 <div id="alerte" role="status"></div><div id="eqs" role="group" aria-label="Équipes proposées"></div>
 <div class="haut" style="margin-top:14px">
 <div class="court" id="court"><svg viewBox="0 0 400 470" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3"><rect x="140" y="-4" width="120" height="180" fill="var(--cle)"/><circle cx="200" cy="176" r="60"/><path d="M28 -4V90C40 330 360 330 372 90V-4"/><path d="M170 22H230"/><circle cx="200" cy="34" r="10"/><path d="M130 474A70 70 0 0 1 270 474"/></svg><div id="toks"></div></div>
@@ -81,7 +83,6 @@ dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:16px 16px 0 0;
 </div></div></div></section>
 <section data-s="pourquoi"><div class="w"><h2>Pourquoi ces cinq joueurs</h2><p id="pq" style="max-width:70ch"></p><div id="alt" class="cols"></div></section>
 <section data-s="sleepers" id="sleep" hidden><div class="w"><h2>Top 10 sleepers</h2><p style="max-width:70ch">Des joueurs à 2,5 ★ ou moins qui devraient jouer au moins 2 minutes de plus que d'habitude. En tête : ceux dont un coéquipier régulier s'est absenté depuis moins de deux semaines, classés selon leur chance de dépasser leur moyenne d'au moins 10 points.</p><div id="sl" class="cols"></div><p class="sub" style="max-width:70ch;margin-top:12px">Vérifié sur 38 soirs déjà joués : 69 % de ces sleepers ont dépassé leur moyenne, contre 53 % des joueurs de même prix. Ils l'ont dépassée d'au moins 10 points 31 % du temps, contre 20 %. Une surprise reste donc l'exception.</p></div></section>
-<section id="verif" hidden><button id="chercher"></button><p id="vmsg"></p><div id="vres"></div></section>
 <section data-s="joueurs"><div class="w"><h2 id="t20">Top 20 du soir</h2><p class="sub">Touche un joueur pour corriger ses étoiles ou son statut.</p><input type="search" id="rech" placeholder="Chercher un joueur ou une équipe" aria-label="Chercher un joueur ou une équipe" style="margin:10px 0 4px"><div id="top" class="cols"></div></div></section>
 <section data-s="plus"><div class="w"><h2 id="mt">Matchs</h2><p class="sub" id="ms"></p><div id="mat" class="cols"></div></div></section>
 <section data-s="plus" id="suivi" hidden><div class="w"><h2 id="sut"></h2><p id="sup" style="max-width:70ch"></p><div id="sub"></div><h3 style="margin-top:22px">Les chances affichées ont été vérifiées</h3><p style="max-width:70ch;margin-top:6px">Essai sur 33 soirs déjà joués, avec 40 équipes variées par soir et cinq objectifs de 180 à 220 : quand le calcul donnait 29 % de chances en moyenne, l'objectif était atteint 29 % du temps, et 48 % pour 49 % annoncés. Pour un objectif de 210, les deux modes l'auraient atteint aussi souvent, 8 soirs sur 33. Viser les chances ne donne donc pas d'avantage démontré. L'essai ne compte aucun bonus de carte.</p><h3 style="margin-top:22px">Suivi soir par soir</h3><p class="sub">Le suivi porte sur les équipes d'un seul soir.</p><div id="sus" class="cols"></div></div></section>
@@ -103,7 +104,7 @@ const TZ='America/Toronto',hr=s=>{const p=new Intl.DateTimeFormat('fr-CA',{timeZ
 const jl=j=>new Date(j+'T12:00:00').toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'});
 const ST={ok:'Disponible',inc:'Incertain',out:'Out'};
 const TYPES={Ankle:'cheville',Knee:'genou',Back:'dos',Quadriceps:'quadriceps',Hamstring:'ischiojambiers',Personal:'raison personnelle',Rest:'repos',Illness:'maladie',Foot:'pied',Toe:'orteil',Calf:'mollet',Groin:'aine',Hip:'hanche',Shoulder:'épaule',Elbow:'coude',Wrist:'poignet',Hand:'main',Finger:'doigt',Thumb:'pouce',Achilles:"tendon d'Achille",Concussion:'commotion',Thigh:'cuisse',Leg:'jambe',Neck:'cou',Rib:'côte',Ribs:'côtes',Eye:'œil',Oblique:'oblique',Suspension:'suspension',"Coach's Decision":"décision de l'entraîneur"};
-let choix=0,TT=[],D=null,M={},P=[],T=[],A=[],db=null,lu=false,sale=false,occupe=false,ouvert=null;
+let seul=false,choix=0,TT=[],D=null,M={},P=[],T=[],A=[],db=null,lu=false,sale=false,occupe=false,ouvert=null;
 const vide=()=>({over:{},ex:[],lock:[]});
 let ed=vide(),reg={gtd:false,avenir:false,max:16,cible:210,src:'mienne',but:'moyenne',per:'1',bonus:{},jouee:null};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
@@ -191,7 +192,7 @@ function rendre(){
   const ps=P.filter(dispo),verr=ps.filter(p=>ed.lock.includes(p.id));
   const lib=ps.filter(p=>!ed.lock.includes(p.id)),TM=optimum(lib,verr,reg.max)||[],TC=viser(lib,verr,reg.max,reg.cible)||[];
   const T1=reg.but==='chance'?TC:TM,fo=reg.but==='chance'?p=>p.proj*(1-loi().q)+(viser.l||0)*va(p):p=>p.proj;
-  TT=T1.length?[T1]:[];while(TT.length&&TT.length<3){const e=autre(lib,verr,reg.max,fo,TT);if(!e)break;TT.push(e)}
+  TT=T1.length?[T1]:[];seul=verr.length>3;while(TT.length&&TT.length<3){const e=seul?autre(ps,[],reg.max,fo,TT):autre(lib,verr,reg.max,fo,TT);if(!e)break;TT.push(e)}
   if(choix>=TT.length)choix=0;T=TT[choix]||[];
   $('eqs').innerHTML=TT.length<2?'':TT.map((e,i)=>`<button data-e="${i}" aria-pressed="${i===choix}" class="${i===choix?'p':''}">Équipe ${i+1}<br><b>${f(e.reduce((s,p)=>s+p.proj,0))}</b></button>`).join('');
   A=T.length?options(T,ps,reg.max):[];
@@ -215,7 +216,7 @@ function rendre(){
   const nc=TC.filter(p=>!TM.includes(p)),nm=TM.filter(p=>!TC.includes(p));
   $('ch').innerHTML=!TM.length?'':choix?`<p style="font-weight:600;margin-top:14px">Chance d'atteindre ${reg.cible} points</p>`+li('Équipe '+(choix+1),T,reg.but):`<p style="font-weight:600;margin-top:14px">Chance d'atteindre ${reg.cible} points</p>`+(mm_?li('Même équipe dans les deux modes',TM,reg.but):li('Meilleur total moyen',TM,'moyenne')+li('Meilleures chances',TC,'chance')+`<p class="sub">Les meilleures chances prennent ${nc.map(p=>E(p.n)).join(' et ')} au lieu de ${nm.map(p=>E(p.n)).join(' et ')}.</p>`)+(T.some(p=>p.st==='inc')?`<p class="sub">Ce calcul suppose que les joueurs incertains jouent.</p>`:'');
   $('note').textContent=!T.length?(MS.length?"Aucune équipe de cinq ne respecte ces choix. Remonte la limite d'étoiles ou libère un joueur.":'Aucun match NBA ce soir.'):ch?`${ed.lock.length} joueur(s) gardé(s) et ${ed.ex.length} écarté(s) par toi.`:(reg.but==='chance'?"Équipe la plus susceptible d'atteindre l'objectif parmi tous les joueurs admissibles.":'Meilleur total possible parmi tous les joueurs admissibles.')+(deux?` ${T.filter(p=>p.dem).length} joueur(s) sur 5 jouent demain.`:'');
-  if(choix&&T.length)$('note').textContent=`Équipe ${choix+1} : au moins deux joueurs différents des autres équipes proposées.`;
+  if(choix&&T.length)$('note').textContent=`Équipe ${choix+1} : au moins deux joueurs différents des autres équipes proposées.${seul?" Elle ne tient pas compte de tes joueurs gardés, qui remplissent déjà l'équipe 1.":''}`;
   const nb=T.filter(p=>p.bo>1).length;if(nb)$('note').textContent+=` ${nb} bonus de carte compté(s).`;
   $('best').hidden=!ch;alerte();
   for(const k of['gtd','avenir'])$(k).checked=reg[k];for(const k of['max','cible'])if(document.activeElement!==$(k))$(k).value=reg[k];
@@ -276,6 +277,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.p)fiche(b.dataset.p);
   if(b.dataset.x){const i=+b.dataset.x,a=A[i],o=T[i];ed.lock=[...T.filter(p=>p!==o),a].map(p=>p.id);ed.ex=[...new Set([...ed.ex.filter(x=>x!==a.id),o.id])];choix=0;change();aller('equipe')}
   if(b.dataset.v){const r=trouve[+b.dataset.v];corrige(r.id,'st',r.st);trouve[+b.dataset.v]=null;b.replaceWith('Appliqué');change()}
+  if(b.dataset.tout){trouve.forEach(r=>{if(r&&r.st!==r.av)corrige(r.id,'st',r.st)});trouve=[];$('vres').innerHTML='<p>Appliqué.</p>';change()}
   if(b.dataset.j){reg.jouee=null;change()}
   const a=b.dataset.a,id=ouvert;if(!a)return;
   if(a==='lock'){ed.lock=bascule(ed.lock,id);ed.ex=ed.ex.filter(x=>x!==id);change()}
@@ -295,15 +297,26 @@ $('copier').onclick=async()=>{const t=T.map((p,i)=>`${p.n} (${p.eq}${p.dem?', de
   try{await navigator.clipboard.writeText(t);$('copier').textContent='Copié'}catch{$('copier').textContent='Copie refusée'}setTimeout(()=>$('copier').textContent="Copier l'équipe",2000)};
 
 let trouve=[],sample=null;
-$('chercher').onclick=async()=>{if(!D||!sample)return;const b=$('chercher');b.disabled=true;$('vres').innerHTML='';$('vmsg').textContent='Recherche en cours, cela peut prendre une minute…';
-  const c=[...new Map([...T,...A.filter(Boolean),...[...P].filter(p=>p.st==='inc').sort((x,y)=>y.proj-x.proj).slice(0,8)].map(p=>[p.id,p])).values()];
-  try{const r=await sample.json(`Cherche sur le web le statut le plus récent de ces joueurs NBA pour les matchs du ${D.jour}${reg.per==='2'&&D.demain?' et du '+D.demain.jour:''} (heure de l'Est) : ${c.map(p=>p.n+' ('+p.eq+')').join(', ')}. N'utilise que des nouvelles publiées le ${D.jour} ou la veille. Réponds seulement par un tableau JSON, un objet par joueur pour qui tu as trouvé une source : {"nom":"nom exact de la liste","statut":"ok"|"inc"|"out","raison":"une courte phrase en français avec la date de la nouvelle","url":"https://..."}. Omets tout joueur sans source datée. N'invente rien.`,{webSearch:true});
-    const l=(Array.isArray(r)?r:[]).map(x=>{const p=c.find(p=>plat(p.n)===plat(String(x?.nom||'')));return p&&ST[x.statut]?{id:p.id,n:p.n,av:p.st,st:x.statut,ra:x.raison,url:/^https:\/\//.test(x.url)?x.url:''}:null}).filter(Boolean);
-    trouve=l;const d=l.filter(x=>x.st!==x.av).length;
-    $('vmsg').textContent=`${l.length} joueur(s) sur ${c.length} avec une nouvelle datée, dont ${d} statut(s) différent(s). Vérifie la source avant d'appliquer.`;
-    $('vres').innerHTML=l.map((x,i)=>`<div class="r"><div><span class="nom">${E(x.n)}</span><br><span class="st ${x.st}">${ST[x.st]}</span> · ${E(x.ra)} ${x.url?`<a href="${E(x.url)}">Source</a>`:''}</div>${x.st!==x.av?`<button data-v="${i}">Appliquer</button>`:'<span class="sub">Inchangé</span>'}</div>`).join('')}
-  catch(e){$('vmsg').textContent=e?.code==='rate_limited'?'Limite atteinte. Réessaie dans quelques minutes.':"La vérification n'a pas fonctionné. Les données de Sorare restent en place."}
+const LIENS='<a href="https://www.nba.com/injury-report" target="_blank" rel="noopener">Voir le rapport officiel de la NBA</a>';
+const stat=p=>!p.bl?'ok':/^(OUT|OFS)$/i.test(p.bl.status)?'out':'inc',tousj=()=>new Map([...(D.demain?.joueurs||[]),...D.joueurs].map(p=>[p.id,p]));
+// 1. Prend la lecture de Sorare la plus récente. 2. Dans l'appli Claude, cherche aussi sur le web.
+$('chercher').onclick=async()=>{if(!D)return;const b=$('chercher');b.disabled=true;trouve=[];$('vres').innerHTML='';$('vmsg').textContent='Mise à jour en cours…';let tete='';
+  try{const av=tousj(),jour=D.jour,d=await frais(1);
+    if(d){poser(d);if(d.jour===jour)rendre();else await ouvrir();
+      const ch=[...tousj().values()].filter(p=>av.has(p.id)&&stat(av.get(p.id))!==stat(p)&&(p.sai||0)>=10).sort((x,y)=>(y.sai||0)-(x.sai||0));
+      tete=`Données de ${hr(D.maj)} chargées. `+(ch.length?`Statuts changés : ${ch.slice(0,8).map(p=>E(p.n)+' ('+ST[stat(p)].toLowerCase()+')').join(', ')}${ch.length>8?' et '+(ch.length-8)+' de plus':''}.`:'Aucun changement important de statut.')}
+    else tete=`Tu as déjà la dernière lecture de Sorare, faite à ${hr(D.maj)}.`;
+    if(sample)await web(tete);else $('vmsg').innerHTML=tete+' Une blessure annoncée depuis peut manquer. '+LIENS+', puis touche un joueur pour corriger son statut.'}
+  catch(e){$('vmsg').innerHTML=(tete||"Impossible de joindre le serveur. Vérifie ta connexion, puis réessaie.")+' '+LIENS}
   b.disabled=false};
+async function web(tete){$('vmsg').innerHTML=tete+' Recherche des dernières nouvelles sur le web, environ une minute…';
+  const c=[...new Map([...T,...A.filter(Boolean),...[...P].filter(p=>p.st==='inc'&&!p.parti).sort((x,y)=>y.sor-x.sor).slice(0,10)].map(p=>[p.id,p])).values()];
+  try{const r=await sample.json(`Cherche sur le web le statut le plus récent de ces joueurs NBA pour les matchs du ${D.jour}${reg.per==='2'&&D.demain?' et du '+D.demain.jour:''} (heure de l'Est) : ${c.map(p=>p.n+' ('+p.eq+')').join(', ')}. Commence par le rapport officiel des blessures de la NBA le plus récent, puis les nouvelles des équipes. N'utilise que des nouvelles publiées le ${D.jour} ou la veille. Réponds seulement par un tableau JSON, un objet par joueur pour qui tu as trouvé une source : {"nom":"nom exact de la liste","statut":"ok"|"inc"|"out","raison":"une courte phrase en français avec la date et l'heure de la nouvelle","url":"https://..."}. Omets tout joueur sans source datée. N'invente rien.`,{webSearch:true});
+    const l=(Array.isArray(r)?r:[]).map(x=>{const p=c.find(p=>plat(p.n)===plat(String(x?.nom||'')));return p&&ST[x.statut]?{id:p.id,n:p.n,av:p.st,st:x.statut,ra:x.raison,url:/^https:\/\//.test(x.url)?x.url:''}:null}).filter(Boolean);
+    l.sort((x,y)=>(x.st===x.av)-(y.st===y.av));trouve=l;const d=l.filter(x=>x.st!==x.av).length;
+    $('vmsg').innerHTML=tete+(l.length?` Sur le web : une nouvelle pour ${l.length} joueur(s) sur ${c.length}, dont ${d} statut(s) différent(s).${d?" Vérifie la source avant d'appliquer.":''}`:' Aucune nouvelle datée trouvée sur le web.');
+    $('vres').innerHTML=(d>1?'<div class="act"><button class="p" data-tout="1">Tout appliquer</button></div>':'')+l.map((x,i)=>x.st===x.av?'':`<div class="r"><div><span class="nom">${E(x.n)}</span><br><span class="st ${x.st}">${ST[x.st]}</span> · ${E(x.ra)} ${x.url?`<a href="${E(x.url)}">Source</a>`:''}</div><button data-v="${i}">Appliquer</button></div>`).join('')}
+  catch(e){$('vmsg').innerHTML=tete+' '+(e?.code==='rate_limited'?'Limite de recherches atteinte. Réessaie dans quelques minutes.':"La recherche sur le web n'a pas fonctionné.")+' '+LIENS}}
 
 const LOCAL="Tes choix restent sur cet appareil. Personne d'autre ne les voit. Ils n'ont pas de copie ailleurs.";
 const COMPTE='Tes choix sont enregistrés dans ton compte. Toi seul les vois.';let vu=0,pret=false,ou=null,proprio=false;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;navigator.storage?.persist?.().catch(()=>{});
@@ -324,14 +337,14 @@ async function joindre(){
     lu=true;rendre();$('sauve').textContent=proprio||b.exists?COMPTE:'';sauver()}catch{$('sauve').textContent=LOCAL}}
 // Un lien partagé peut rester sur une ancienne version de la page, donc de data.json. La collection donnees contient la même chose, toujours à jour (il faut être connecté à Claude pour la lire).
 async function base(){if(!db)return null;try{const l=(await db.collection('donnees').get()).docs.map(x=>x.data()).sort((a,b)=>a.i-b.i),k=l.filter(x=>x.i<l[0].n);return k.length===l[0].n&&k.every(x=>x.maj===l[0].maj)?JSON.parse(k.map(x=>x.t).join('')):null}catch{return null}}
-async function frais(){const l=(await Promise.all([lire().catch(()=>null),base()])).filter(Boolean).sort((a,b)=>new Date(b.maj)-new Date(a.maj));vu=Date.now();return l[0]&&new Date(l[0].maj)>new Date(D.maj)?l[0]:null}
+async function frais(dire){const l=(await Promise.all([lire().catch(()=>null),base()])).filter(Boolean);if(dire&&!l.length)throw 0;l.sort((a,b)=>new Date(b.maj)-new Date(a.maj));vu=Date.now();return l[0]&&new Date(l[0].maj)>new Date(D.maj)?l[0]:null}
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 (async()=>{
   try{poser(await lire())}catch{$('maj').textContent="Les données n'ont pas pu être chargées. Ferme et rouvre l'appli.";return}
   await ouvrir();setInterval(rendre,3e5);
   const attente=setTimeout(()=>{pret=true;rendre()},12000);
   document.addEventListener('visibilitychange',async()=>{if(document.hidden||Date.now()-vu<6e5)return;const d=await frais(),j=D.jour;if(!d)return;poser(d);if(d.jour===j)rendre();else await ouvrir()});
-  use('sample').then(async s=>{if(s&&(await s.limits()).webSearch){sample=s;$('verif').hidden=false}}).catch(()=>{});
+  use('sample').then(async s=>{if(s&&(await s.limits()).webSearch){sample=s}}).catch(()=>{});
   db=await use('db');
   if(db){const d=await base(),j=D.jour;if(d&&new Date(d.maj)>new Date(D.maj)){poser(d);if(d.jour!==j)await ouvrir();else{rendre();await joindre()}}else await joindre()}
   clearTimeout(attente);pret=true;rendre();

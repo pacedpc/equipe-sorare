@@ -13,8 +13,6 @@ r('<meta name="viewport" content="width=device-width,initial-scale=1">', '''<met
 <meta name="apple-mobile-web-app-title" content="Équipe Sorare"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a1022" media="(prefers-color-scheme: dark)">''')
 r('body{margin:0;', 'body{margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);')
-i = s.index('<section data-s="plus" id="verif"'); j = s.index('</section>', i) + 10
-s = s[:i] + '<section id="verif" hidden><button id="chercher"></button><p id="vmsg"></p><div id="vres"></div></section>' + s[j:]
 r("Connecte-toi à ton compte Claude, puis rouvre l'appli pour voir l'équipe du jour.", "La prochaine mise à jour n'est pas encore arrivée.")
 r(" Sur iPhone, ils peuvent s'effacer quand tu fermes Safari.", " Ils n'ont pas de copie ailleurs.")
 r('<p id="sauve"', '''<p id="inst" style="max-width:70ch;margin-top:8px"><b>Ajoute d'abord l'appli à ton écran d'accueil</b>, puis fais tes réglages à partir de l'icône. Sur iPhone : dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Sur Android : dans Chrome, touche le menu, puis « Ajouter à l'écran d'accueil ». Sans icône, Safari peut effacer tes réglages après 7 jours sans visite.</p><p id="sauve"''')
