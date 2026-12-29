@@ -16,9 +16,9 @@ r('body{margin:0;', 'body{margin:0;padding:env(safe-area-inset-top,0px) env(safe
 i = s.index('<section data-s="plus" id="verif"'); j = s.index('</section>', i) + 10
 s = s[:i] + '<section id="verif" hidden><button id="chercher"></button><p id="vmsg"></p><div id="vres"></div></section>' + s[j:]
 r("Connecte-toi à ton compte Claude, puis rouvre l'appli pour voir l'équipe du jour.", "La prochaine mise à jour n'est pas encore arrivée.")
-r("Personne d'autre ne les voit.\"", "Personne d'autre ne les voit, et ils n'ont pas de copie ailleurs.\"")
+r(" Sur iPhone, ils peuvent s'effacer quand tu fermes Safari.", " Ils n'ont pas de copie ailleurs.")
 r('<p id="sauve"', '''<p id="inst" style="max-width:70ch;margin-top:8px"><b>Ajoute d'abord l'appli à ton écran d'accueil</b>, puis fais tes réglages à partir de l'icône. Sur iPhone : dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Sur Android : dans Chrome, touche le menu, puis « Ajouter à l'écran d'accueil ». Sans icône, Safari peut effacer tes réglages après 7 jours sans visite.</p><p id="sauve"''')
 r('<footer><div class="w sub">', '<footer><div class="w sub">Appli indépendante, faite par un amateur, sans lien avec Sorare ni la NBA. ')
-r('let vu=0,pret=false;', "let vu=0,pret=false;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;navigator.storage?.persist?.().catch(()=>{});")
+r('let vu=0,pret=false,ou=null,proprio=false;', "let vu=0,pret=false,ou=null,proprio=false;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;navigator.storage?.persist?.().catch(()=>{});")
 open(os.path.join(ici, 'site/index.html'), 'w', encoding='utf-8').write(s)
 print('site/index.html', len(s))

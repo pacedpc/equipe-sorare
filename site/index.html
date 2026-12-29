@@ -252,9 +252,9 @@ function corrige(id,k,v){const o={...ed.over[id]},b=P.find(p=>p.id===id);delete 
   const src=k==='et'?[...D.joueurs,...(D.demain?.joueurs||[])].find(p=>p.id===id).et:!b.bl?'ok':/^(OUT|OFS)$/i.test(b.bl.status)?'out':'inc';
   if(v!==src)o[k]=v;ed.over={...ed.over};if(Object.keys(o).length)ed.over[id]=o;else delete ed.over[id]}
 function change(){if(!D)return;ls('sorare-ed-'+D.jour,ed);ls('sorare-reg',reg);sale=true;rendre();sauver()}
-async function sauver(){if(!db||!lu||!sale||occupe)return;occupe=true;sale=false;
-  try{await db.doc('soirs/'+D.jour).set(JSON.parse(JSON.stringify(ed)));await db.doc('reglages/general').set({...reg});$('sauve').textContent=COMPTE}
-  catch{sale=true;$('sauve').textContent="Tes changements sont gardés sur cet appareil, mais l'enregistrement dans ton compte a échoué."}
+async function sauver(){if(!db||!lu||!sale||occupe||!ou)return;occupe=true;sale=false;
+  try{await db.doc(ou[0]+D.jour).set(JSON.parse(JSON.stringify(ed)));await db.doc(ou[1]).set(JSON.parse(JSON.stringify(reg)));$('sauve').textContent=COMPTE}
+  catch(e){if(!proprio&&e?.code==='invalid_argument'){ou=null;$('sauve').textContent=LOCAL}else{sale=true;$('sauve').textContent="Tes changements sont gardés sur cet appareil, mais l'enregistrement dans ton compte a échoué."}}
   occupe=false;if(sale&&lu)setTimeout(sauver,15000)}
 
 const ONG=['equipe','pourquoi','sleepers','joueurs','plus'];
@@ -296,19 +296,23 @@ $('chercher').onclick=async()=>{if(!D||!sample)return;const b=$('chercher');b.di
   catch(e){$('vmsg').textContent=e?.code==='rate_limited'?'Limite atteinte. Réessaie dans quelques minutes.':"La vérification n'a pas fonctionné. Les données de Sorare restent en place."}
   b.disabled=false};
 
-const LOCAL="Tes choix restent sur cet appareil. Personne d'autre ne les voit, et ils n'ont pas de copie ailleurs.";
-const COMPTE='Tes choix sont enregistrés dans ton compte. Toi seul les vois.';let vu=0,pret=false;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;navigator.storage?.persist?.().catch(()=>{});
+const LOCAL="Tes choix restent sur cet appareil. Personne d'autre ne les voit. Ils n'ont pas de copie ailleurs.";
+const COMPTE='Tes choix sont enregistrés dans ton compte. Toi seul les vois.';let vu=0,pret=false,ou=null,proprio=false;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;navigator.storage?.persist?.().catch(()=>{});
 const lire=async()=>{const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};
 const poser=d=>{D=d;vu=Date.now();M=Object.fromEntries([...D.matchs,...(D.demain?.matchs||[])].map(m=>[m.id,m]))};
-// Les documents soirs et reglages sont réservés au propriétaire de la page : pour tout autre visiteur, la lecture est refusée et ses choix restent en local.
 async function ouvrir(){lu=false;sale=false;ed={...vide(),...ls('sorare-ed-'+D.jour)};reg={...reg,...ls('sorare-reg')};rendre();await joindre()}
+// Le propriétaire garde ses choix dans soirs/ et reglages/ (réservés à lui). Un invité qui a l'accès « Peut modifier » garde les siens dans data/users/<son id>/, que lui seul peut lire. Un simple lecteur ne peut rien écrire : ses choix restent sur l'appareil.
 async function joindre(){
   if(!db){$('sauve').textContent=LOCAL;return}
-  try{const[a,b,moi]=await Promise.all([db.doc('soirs/'+D.jour).get(),db.doc('reglages/general').get(),use('user').then(u=>u?.isOwner()).catch(()=>null)]);
-    if(!b.exists&&moi!==true){$('sauve').textContent=LOCAL;return}
+  try{const u=await use('user'),[a0,b0,moi]=await Promise.all([db.doc('soirs/'+D.jour).get(),db.doc('reglages/general').get(),u?u.isOwner():null]);let a=a0,b=b0;
+    proprio=b0.exists||moi===true;
+    if(proprio)ou=['soirs/','reglages/general'];
+    else{const id=u&&await u.id();if(!id||await u.can('data.write')===false){$('sauve').textContent=LOCAL;return}
+      ou=['data/users/'+id+'/soir-','data/users/'+id+'/reglages'];[a,b]=await Promise.all([db.doc(ou[0]+D.jour).get(),db.doc(ou[1]).get()]);
+      if(!b.exists&&!b.metadata?.fromCache&&ls('sorare-reg'))sale=true}
     if(a.exists){const r=a.data();ed=sale?{over:{...r.over,...ed.over},ex:ed.ex,lock:ed.lock}:{...vide(),...r}}
     if(b.exists&&!sale)reg={...reg,...b.data()};
-    lu=true;rendre();$('sauve').textContent=COMPTE;sauver()}catch{$('sauve').textContent=LOCAL}}
+    lu=true;rendre();$('sauve').textContent=proprio||b.exists?COMPTE:'';sauver()}catch{$('sauve').textContent=LOCAL}}
 // Un lien partagé peut rester sur une ancienne version de la page, donc de data.json. La collection donnees contient la même chose, toujours à jour (il faut être connecté à Claude pour la lire).
 async function base(){if(!db)return null;try{const l=(await db.collection('donnees').get()).docs.map(x=>x.data()).sort((a,b)=>a.i-b.i),k=l.filter(x=>x.i<l[0].n);return k.length===l[0].n&&k.every(x=>x.maj===l[0].maj)?JSON.parse(k.map(x=>x.t).join('')):null}catch{return null}}
 async function frais(){const l=(await Promise.all([lire().catch(()=>null),base()])).filter(Boolean).sort((a,b)=>new Date(b.maj)-new Date(a.maj));vu=Date.now();return l[0]&&new Date(l[0].maj)>new Date(D.maj)?l[0]:null}

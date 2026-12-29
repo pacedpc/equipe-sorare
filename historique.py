@@ -4,12 +4,21 @@ la projection Sorare d'alors et les minutes de chaque joueur. Ne télécharge qu
 Usage : python3 -I historique.py [historique.json]
 Ligne joueur : [slug, équipe, minutes, score, projection Sorare, points, points projetés]
 """
-import json, sys, time, os, urllib.request, urllib.error
+import json, sys, time, os, threading, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 DEBUT = '2026-10-15'
+# Rythme : APPELS_MIN (par exemple 19) espace les appels ; Sorare permet 20 appels par minute sans clé.
+_verrou, _suite = threading.__dict__.setdefault('_sorare', (threading.Lock(), [0.0]))
+def attendre():
+    n = float(os.environ.get('APPELS_MIN') or 0)
+    if not n: return
+    with _verrou:
+        t = max(time.time(), _suite[0]); _suite[0] = t + 60 / n
+    time.sleep(max(0, t - time.time()))
 def q(query):
     for n in range(8):
+        attendre()
         try:
             r = urllib.request.Request('https://api.sorare.com/graphql', json.dumps({'query': query}).encode(), {'content-type': 'application/json', 'user-agent': 'curl/8'})
             d = json.load(urllib.request.urlopen(r, timeout=60))
