@@ -1,0 +1,30 @@
+name: Mettre en ligne sans relire les données
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            donnees/historique.json
+            donnees/data.json
+          key: historique-${{ github.run_id }}
+          restore-keys: historique-
+      # Sans données en cache, prend celles du départ.
+      - run: if [ -f donnees/data.json ]; then cp donnees/data.json site/data.json; else cp donnees/depart.json site/data.json; fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v5
