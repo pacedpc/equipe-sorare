@@ -187,9 +187,16 @@ function raisons(p){const m=p.mien;if(!m)return'<p class="sub" style="margin-top
   if(m.abs.length)l.push(`Réguliers absents dans son équipe : ${m.abs.map(E).join(', ')}`);
   const c=[];if(Math.abs(m.forme)>=1.5)c.push(`${m.forme>0?'en hausse':'en baisse'} de ${f(Math.abs(m.forme))} points sur ses derniers matchs`);if(Math.abs(m.opp)>=2)c.push(`adversaire qui accorde ${f(Math.abs(m.opp),0)} % de ${m.opp>0?'plus':'moins'} que la moyenne`);c.push(m.dom?'à domicile':"à l'extérieur");if(m.b2b)c.push('deuxième match en deux soirs');
   return`<p style="margin:14px 0 4px;font-weight:600">Ce qui entre dans la projection combinée</p><ul style="margin:0;padding-left:20px">${l.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:8px"><b>À titre indicatif :</b> ${c.join(', ')}. Ces facteurs n'ont pas rendu les projections plus justes dans l'essai, donc ils ne changent pas le chiffre.</p>`}
+// Plus de cinq joueurs gardés, ou trop d'étoiles : aucune équipe possible. Libère le moins de joueurs gardés possible, jamais le dernier choisi avant les autres.
+let libere=[];
+function liberer(){const ps=P.filter(dispo),avant=ed.lock,ok=l=>{const v=ps.filter(p=>l.includes(p.id));return optimum(ps.filter(p=>!l.includes(p.id)),v,reg.max)};
+  if(!avant.length||ok(avant))return[];if(!ok([]))return[];
+  let l=avant.filter(id=>ps.some(p=>p.id===id));
+  while(l.length&&!ok(l)){let b=null,v=-1;for(const id of l.slice(0,-1)){const e=ok(l.filter(x=>x!==id)),t=e?e.reduce((s,p)=>s+p.proj,0):-1;if(t>v){v=t;b=id}}l=l.filter(x=>x!==(b??l[0]))}
+  ed.lock=avant.filter(id=>l.includes(id)||!ps.some(p=>p.id===id));return avant.filter(id=>!ed.lock.includes(id)).map(id=>P.find(p=>p.id===id)?.n).filter(Boolean)}
 function rendre(){
   if(!D)return;calc();
-  const ps=P.filter(dispo),verr=ps.filter(p=>ed.lock.includes(p.id));
+  libere=liberer();const ps=P.filter(dispo),verr=ps.filter(p=>ed.lock.includes(p.id));
   const lib=ps.filter(p=>!ed.lock.includes(p.id)),TM=optimum(lib,verr,reg.max)||[],TC=viser(lib,verr,reg.max,reg.cible)||[];
   const T1=reg.but==='chance'?TC:TM,fo=reg.but==='chance'?p=>p.proj*(1-loi().q)+(viser.l||0)*va(p):p=>p.proj;
   TT=T1.length?[T1]:[];seul=verr.length>3;while(TT.length&&TT.length<3){const e=seul?autre(ps,[],reg.max,fo,TT):autre(lib,verr,reg.max,fo,TT);if(!e)break;TT.push(e)}
@@ -217,6 +224,7 @@ function rendre(){
   $('ch').innerHTML=!TM.length?'':choix?`<p style="font-weight:600;margin-top:14px">Chance d'atteindre ${reg.cible} points</p>`+li('Équipe '+(choix+1),T,reg.but):`<p style="font-weight:600;margin-top:14px">Chance d'atteindre ${reg.cible} points</p>`+(mm_?li('Même équipe dans les deux modes',TM,reg.but):li('Meilleur total moyen',TM,'moyenne')+li('Meilleures chances',TC,'chance')+`<p class="sub">Les meilleures chances prennent ${nc.map(p=>E(p.n)).join(' et ')} au lieu de ${nm.map(p=>E(p.n)).join(' et ')}.</p>`)+(T.some(p=>p.st==='inc')?`<p class="sub">Ce calcul suppose que les joueurs incertains jouent.</p>`:'');
   $('note').textContent=!T.length?(MS.length?"Aucune équipe de cinq ne respecte ces choix. Remonte la limite d'étoiles ou libère un joueur.":'Aucun match NBA ce soir.'):ch?`${ed.lock.length} joueur(s) gardé(s) et ${ed.ex.length} écarté(s) par toi.`:(reg.but==='chance'?"Équipe la plus susceptible d'atteindre l'objectif parmi tous les joueurs admissibles.":'Meilleur total possible parmi tous les joueurs admissibles.')+(deux?` ${T.filter(p=>p.dem).length} joueur(s) sur 5 jouent demain.`:'');
   if(choix&&T.length)$('note').textContent=`Équipe ${choix+1} : au moins deux joueurs différents des autres équipes proposées.${seul?" Elle ne tient pas compte de tes joueurs gardés, qui remplissent déjà l'équipe 1.":''}`;
+  if(libere.length)$('note').textContent+=` Plus gardé, pour respecter la limite : ${libere.join(', ')}.`;
   const nb=T.filter(p=>p.bo>1).length;if(nb)$('note').textContent+=` ${nb} bonus de carte compté(s).`;
   $('best').hidden=!ch;alerte();
   for(const k of['gtd','avenir'])$(k).checked=reg[k];for(const k of['max','cible'])if(document.activeElement!==$(k))$(k).value=reg[k];
@@ -258,7 +266,7 @@ function fiche(id){const p=P.find(x=>x.id===id);if(!p)return;ouvert=id;
   if(!$('dlg').open)$('dlg').showModal()}
 
 // L'option alternative prend la place du joueur, les quatre autres restent. Sans option sous la limite, l'équipe est recalculée au complet.
-function remplacer(i){const a=A[i],o=T[i];ed.lock=a?[...T.filter(p=>p!==o),a].map(p=>p.id):[];ed.ex=[...new Set([...ed.ex.filter(x=>x!==a?.id),o.id])];choix=0}
+function remplacer(i,exclure=true){const a=A[i],o=T[i];ed.lock=a?[...T.filter(p=>p!==o),a].map(p=>p.id):[];ed.ex=[...new Set([...ed.ex.filter(x=>x!==a?.id),...(exclure?[o.id]:[])])];choix=0}
 const bascule=(l,id)=>l.includes(id)?l.filter(x=>x!==id):[...l,id];
 function corrige(id,k,v){const o={...ed.over[id]},b=P.find(p=>p.id===id);delete o[k];
   const src=k==='et'?[...D.joueurs,...(D.demain?.joueurs||[])].find(p=>p.id===id).et:!b.bl?'ok':/^(OUT|OFS)$/i.test(b.bl.status)?'out':'inc';
@@ -282,7 +290,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.tout){trouve.forEach(r=>{if(r&&r.st!==r.av)corrige(r.id,'st',r.st)});trouve=[];$('vres').innerHTML='<p>Appliqué.</p>';change()}
   if(b.dataset.j){reg.jouee=null;change()}
   const a=b.dataset.a,id=ouvert;if(!a)return;
-  if(a==='lock'){ed.lock=bascule(ed.lock,id);ed.ex=ed.ex.filter(x=>x!==id);change()}
+  if(a==='lock'){const i=A.findIndex(p=>p?.id===id);if(i>=0&&!ed.lock.includes(id))remplacer(i,false);else{ed.lock=bascule(ed.lock,id);ed.ex=ed.ex.filter(x=>x!==id)}change()}
   if(a==='ex'){const i=T.findIndex(p=>p.id===id);if(i>=0&&!ed.ex.includes(id))remplacer(i);else{ed.ex=bascule(ed.ex,id);ed.lock=ed.lock.filter(x=>x!==id)}change()}
   if(a==='raz'){delete ed.over[id];change();return fiche(id)}
   $('dlg').close()});
