@@ -67,15 +67,16 @@ jobs:
             donnees/historique.json
             donnees/data.json
           key: historique-${{ github.run_id }}
-      # La lecture dure plusieurs minutes : reprend la page la plus récente avant la mise en ligne.
-      - run: git fetch --depth 1 origin main && git checkout FETCH_HEAD -- site && git reset -q
-      - run: cp donnees/data.json site/data.json
       - name: Garder le suivi
+        continue-on-error: true
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add donnees/suivi.json
           git diff --cached --quiet || { git commit -m 'Suivi du jour' && git pull --rebase && git push; }
+      # La lecture dure plusieurs minutes : reprend la page la plus récente avant la mise en ligne.
+      - run: git fetch --depth 1 origin main && git checkout FETCH_HEAD -- site && git reset -q
+      - run: cp donnees/data.json site/data.json
       - name: Le dépôt est-il public ?
         id: vue
         env:
