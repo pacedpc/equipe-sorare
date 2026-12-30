@@ -30,3 +30,9 @@ jobs:
           path: site
       - id: pages
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub ne trouve parfois pas l'archive tout de suite : un seul nouvel essai.
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 30
+      - if: steps.pages.outcome == 'failure'
+        uses: actions/deploy-pages@v5
