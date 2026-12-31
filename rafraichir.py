@@ -100,9 +100,10 @@ def ma_projection(matchs, js, dossier, jour, now, matchs2=(), js2=()):
         for n, f in (('mienne', lambda p: p['mien']['v'] if p.get('mien') else p['proj']), ('sorare', lambda p: p['proj'])):
             t = optimum([(f(p), int(p['et'] * 2), p['id']) for p in ok]); j['eq'][n] = [[i, noms[i], next(p['m'] for p in ok if p['id'] == i), round(next(f(p) for p in ok if p['id'] == i), 2)] for i in t]
         L = [(p['mien']['v'] if p.get('mien') else p['proj'], p['mien']['sd'] if p.get('mien') else max(5, p['proj']) ** .5 * b, int(p['et'] * 2), p) for p in ok]
-        j['chance'] = {}
-        for n, t in (('mienne', M.optimum(L, lambda x: x[0])), ('chance', M.meilleure_chance(L, 210))):
-            j['chance'][n] = round(M.chance(t, 210), 3)
+        # Objectif du suivi : 230 pour l'appli privée depuis le 2026-12-31 ; la version publique passe CIBLE=210.
+        but = int(os.environ.get('CIBLE') or 230); j['chance'] = {'cible': but}
+        for n, t in (('mienne', M.optimum(L, lambda x: x[0])), ('chance', M.meilleure_chance(L, but))):
+            j['chance'][n] = round(M.chance(t, but), 3)
             if n == 'chance': j['eq'][n] = [[x[3]['id'], x[3]['n'], x[3]['m'], round(x[0], 2)] for x in t]
         j['sleep'] = [[x[0], next(p['m'] for p in ok if p['id'] == x[0]), round(x[4], 1)] for x in M.sleepers([(p['id'], p['et'], p['mien']['v'], p['mien']['sd'], p['mien']['moy'], p['mien']['min'] - p['mien']['hab'], p['mien']['rv']) for p in ok if p.get('mien')])]
     vrai = {i: {x[0]: x for x in m['j']} for i, m in H.items()}
