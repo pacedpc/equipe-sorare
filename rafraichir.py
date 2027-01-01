@@ -121,8 +121,8 @@ def ma_projection(matchs, js, dossier, jour, now, matchs2=(), js2=()):
 
 def main():
     now = datetime.now(ET)
-    # Avant 4 h du matin, la soirée NBA en cours est celle de la veille.
-    jour = sys.argv[1] if len(sys.argv) > 1 else (now - timedelta(hours=4)).strftime('%Y-%m-%d')
+    # Dès minuit, heure de l'Est, prépare les matchs de la journée qui commence (demandé le 2027-01-01 : prêt à 1 h).
+    jour = sys.argv[1] if len(sys.argv) > 1 else now.strftime('%Y-%m-%d')
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.abspath(os.environ.get('SORTIE') or os.path.dirname(os.path.abspath(__file__))), 'data.json')
     iso = lambda d: d.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     jour2 = (datetime.fromisoformat(jour) + timedelta(days=1)).strftime('%Y-%m-%d')

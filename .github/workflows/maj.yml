@@ -1,7 +1,9 @@
 name: Mise à jour des données et du site
 on:
   schedule:
-    # Quatre lectures par jour : 5 h 07 (prête vers 6 h, GitHub ayant souvent du retard), 9 h 52, 17 h 52 et 18 h 52, heure de l'Est. Les heures UTC changent avec la saison ; le travail ignore celle qui ne s'applique pas.
+    # Cinq lectures par jour : 0 h 07 (prête vers 1 h), 5 h 07 (prête vers 6 h, GitHub ayant souvent du retard), 9 h 52, 17 h 52 et 18 h 52, heure de l'Est. Les heures UTC changent avec la saison ; le travail ignore celle qui ne s'applique pas.
+    - cron: '7 4 * * *'
+    - cron: '7 5 * * *'
     - cron: '7 9 * * *'
     - cron: '7 10 * * *'
     - cron: '52 13 * * *'
@@ -32,7 +34,7 @@ jobs:
           CRON: ${{ github.event.schedule }}
         run: |
           case "$(TZ=America/Toronto date +%z) $CRON" in
-            *" "|"-0500 7 10 "*|"-0400 7 9 "*|"-0500 52 14 "*|"-0500 52 22 "*|"-0500 52 23 "*|"-0400 52 13 "*|"-0400 52 21 "*|"-0400 52 22 "*) echo oui=1 >> "$GITHUB_OUTPUT" ;;
+            *" "|"-0500 7 5 "*|"-0400 7 4 "*|"-0500 7 10 "*|"-0400 7 9 "*|"-0500 52 14 "*|"-0500 52 22 "*|"-0500 52 23 "*|"-0400 52 13 "*|"-0400 52 21 "*|"-0400 52 22 "*) echo oui=1 >> "$GITHUB_OUTPUT" ;;
           esac
   maj:
     needs: heure
