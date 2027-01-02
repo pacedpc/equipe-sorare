@@ -64,7 +64,7 @@ dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:16px 16px 0 0;
 @media(max-width:359px){.haut .court{height:560px}}
 </style></head><body data-t="equipe">
 <div id="avis" hidden></div>
-<header class="w"><h1 id="titre">Équipe de ce soir</h1><p class="sub" id="maj">Chargement des données…</p>
+<header class="w"><h1 id="titre">Équipe de ce soir</h1><p class="sub" id="maj">Chargement des données…</p><p class="sub" id="prem" hidden></p>
 <div id="verif"><button id="chercher">Mettre à jour les blessures</button><p id="vmsg" class="sub" role="status"></p><div id="vres"></div></div>
 <div id="alerte" role="status"></div><div id="eqs" role="group" aria-label="Équipes proposées"></div>
 <div class="haut" style="margin-top:14px">
@@ -210,6 +210,7 @@ function rendre(){
   $('h2j').textContent=D.demain&&!D.demain.matchs.length?'Aucun match demain : seuls ceux de ce soir comptent.':`Si un joueur joue les deux soirs, seul son premier match compte. C'est une hypothèse prudente : je n'ai pas trouvé la règle écrite de Sorare pour ce mode. Les statuts et projections de demain sont moins sûrs que ceux de ce soir. Sur 26 paires de soirs déjà joués, choisir sur deux jours aurait donné environ 9 points de plus par équipe.`;
   const soir=new Date(Date.now()-4*36e5).toLocaleDateString('en-CA',{timeZone:TZ}),mj=new Date(D.maj);
   $('maj').textContent='Données Sorare du '+mj.toLocaleDateString('fr-CA',{timeZone:TZ,day:'numeric',month:'long'})+' à '+hr(D.maj)+", heure de l'Est";
+  const pm=D.matchs.map(m=>m.date).sort()[0];$('prem').hidden=!pm||new Date(pm)<=new Date();if(pm)$('prem').innerHTML=`Premier match à <b>${hr(pm)}</b>${new Date(pm)-new Date(D.jour+'T12:00:00Z')<108e5*3.5?' : fais ton équipe avant.':''}`;
   $('avis').hidden=D.jour===soir;$('avis').textContent=D.jour<soir?(!pret?'Recherche des données du jour…':db?"Ces données sont celles d'une soirée passée. La prochaine mise à jour n'est pas encore arrivée.":"Ces données sont celles d'une soirée passée. La prochaine mise à jour n'est pas encore arrivée."):'';if(D.jour>soir)$('avis').hidden=true;
   const pos=[[50,15],[18,40],[82,40],[30,74],[70,74]];
   $('toks').innerHTML=T.map((p,i)=>`<button class="tok" data-p="${E(p.id)}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><b>${E(p.n)}</b><span>${E(p.eq)} · ${fe(p.et)} ★${p.bo>1?' · +'+Math.round(p.bo*100-100)+' %':''}</span><span class="gros">${f(p.proj)}</span><span>Sorare ${f(p.sor)}</span>${(g=>g?`<span class="up">+${f(g.g,0)} pts, +${f(g.d,0)} min</span>`:'')(gain(p))}${p.st==='inc'?'<span class="st inc">Incertain</span>':p.parti?'<span>Commencé</span>':p.dem?'<span><b style="font-size:15px">Demain</b></span>':deux?'<span>Ce soir</span>':''}</button>`).join('');
